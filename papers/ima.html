@@ -10,15 +10,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body class="paper-page">
+  <a class="skip-link" href="#paper-main">Skip to paper</a>
   <header class="conf-topbar">
     <div class="conf-topbar__inner">
-      <a href="../index.html#publications" class="conf-topbar__home">&larr; Dang-Nha Nguyen</a>
-      <div class="conf-topbar__research">
-        <a href="sage-au.html" class="conf-research-pill">SAGE-AU (ESWA Q1)</a>
-        <a href="ima.html" class="conf-research-pill active">IMA (AAAI'25)</a>
-        <a href="optimization.html" class="conf-research-pill">Rail Hub Opt (JIEM Q2)</a>
-      </div>
+      <a href="../index.html#publications" class="conf-topbar__home">Portfolio</a>
+      <nav class="conf-topbar__research" aria-label="Selected papers">
+        <a href="sage-au.html" class="conf-research-pill">SAGE-AU</a>
+        <a href="ima.html" class="conf-research-pill active" aria-current="page">IMA</a>
+        <a href="optimization.html" class="conf-research-pill">Rail Hub Location</a>
+      </nav>
       <button class="theme-toggle" aria-label="Toggle dark mode">
         <svg class="theme-toggle__icon theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg class="theme-toggle__icon theme-toggle__icon--moon" width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -26,164 +27,175 @@
     </div>
   </header>
 
-  <section class="conf-hero">
-    <div class="conf-venue-banner">
-      <span class="badge badge--accepted">Accepted</span>
-      <span>AAAI 2025 Workshop on AI for Time Series (AI4TS)</span>
-    </div>
-
-    <h1 class="conf-title">IMA: An Imputation-based Mixup Augmentation Using SSL for Time Series Data</h1>
-
-    <p class="conf-authors">
-      <a href="../index.html"><strong>Dang Nha Nguyen</strong></a><sup>1,2</sup>,&nbsp;
-      Hai-Dang Nguyen<sup>1</sup>,&nbsp;
-      <a href="https://scholar.google.com/citations?user=NuFoYjkAAAAJ&hl=en" target="_blank" rel="noopener">Khoa Tho Anh Nguyen</a><sup>1</sup>
-    </p>
-    <p class="conf-affils">
-      <sup>1</sup>AI VIETNAM Lab &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-      <sup>2</sup>Vietnam-Korea University of Information and Communication Technology (VKU)<br>
-      <span style="font-size:0.84rem;"><em>arXiv Preprint: IBMA — An Imputation-Based Mixup Augmentation Using Self-Supervised Learning for Time Series Data</em></span>
-    </p>
-
-    <div class="conf-links">
-      <a href="https://arxiv.org/pdf/2511.07930v1" target="_blank" rel="noopener" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Paper (arXiv)
-      </a>
-      <a href="https://github.com/dangnha/IMA" target="_blank" rel="noopener" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        Code (GitHub)
-      </a>
-      <a href="#teaser" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Algorithmic Video
-      </a>
-      <a href="#citation" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        BibTeX
-      </a>
-    </div>
-  </section>
-
-  <!-- Hero Algorithmic Walkthrough Video -->
-  <section class="conf-teaser-wrap" id="teaser">
-    <div class="conf-teaser-card">
-      <video src="../statics/media/ima_teaser.mp4" poster="../statics/media/ima_teaser_poster.png" autoplay loop muted playsinline controls></video>
-    </div>
-    <p class="conf-teaser-caption">
-      <strong>Algorithmic Walkthrough:</strong> Whereas raw linear Mixup cancels out-of-phase periodic peaks, <strong>IMA (IBMA)</strong> first pre-trains a <em>Self-Supervised Reconstruction (SSR)</em> imputer on masked intervals $\Omega$ before performing Beta-distributed Mixup across manifold-aligned sequences and forecast horizons—improving <strong>22 / 24</strong> LSTF benchmarks.
-    </p>
-  </section>
-
-  <!-- Centered Tinted Abstract Band -->
-  <section class="conf-abstract-band" id="abstract">
-    <div class="conf-abstract-inner">
-      <h2 class="conf-sec-heading">Abstract</h2>
-      <div class="conf-abstract-text">
-        <p>
-          Data augmentation is standard practice in computer vision and natural language processing to mitigate overfitting and improve generalization. However, long-sequence time-series forecasting (LSTF) lacks structure-preserving augmentation methods because point-wise perturbations or naive linear Mixup frequently destroy temporal autocorrelation, phase alignment, and seasonal periodicity. Meanwhile, neural time-series imputation models capture rich temporal structures to recover missing observations, yet have rarely been exploited for generative data diversity.
-        </p>
-        <p>
-          We propose <strong>IMA (IBMA)</strong>, a two-stage data augmentation framework combining <em>Self-Supervised Reconstruction (SSR)</em> pre-training with <em>Imputation-Based Mixup Augmentation</em>. By masking random temporal intervals and reconstructing intrinsic structures prior to convex lookback-and-horizon interpolation, IMA synthesizes realistic, manifold-consistent training trajectories. Extensive experiments across <strong>DLinear</strong> (MLP), <strong>TimesNet</strong> (2D-CNN), and <strong>iTransformer</strong> (Transformer) over six real-world datasets demonstrate consistent accuracy gains in <strong>22 out of 24</strong> configurations against eight augmentation baselines.
-        </p>
+  <main id="paper-main" tabindex="-1">
+    <header class="conf-hero">
+      <div class="conf-venue-banner">
+        <span class="badge badge--accepted">Accepted</span>
+        <span>AAAI 2025 Workshop on AI for Time Series (AI4TS)</span>
       </div>
 
-      <div class="contrib-grid">
-        <div class="contrib-card">
-          <span class="contrib-card__num">Stage 01 · Pre-Training</span>
-          <h3>Self-Supervised Imputation</h3>
-          <p>Masks random indices $\Omega$ and trains $f_\theta$ via masked MSE $\mathcal{L}_{\mathrm{recon}}$ to capture periodic and cross-channel regularities without downstream labels.</p>
-        </div>
-        <div class="contrib-card">
-          <span class="contrib-card__num">Stage 02 · Synthesis</span>
-          <h3>Manifold-Aligned Mixup</h3>
-          <p>Interpolates SSR-reconstructed windows $(\widehat{\mathbf{X}}_A, \widehat{\mathbf{X}}_B)$ and targets $(\mathbf{Y}_A, \mathbf{Y}_B)$ under $\lambda \sim \mathrm{Beta}(\alpha,\alpha)$ without phase cancellation.</p>
-        </div>
-        <div class="contrib-card">
-          <span class="contrib-card__num">Empirical Impact</span>
-          <h3>22 / 24 LSTF Wins</h3>
-          <p>Plug-and-play across MLP, CNN, and Transformer forecasters on ETTh1/2, ETTm1/2, Illness, and Exchange Rate with zero test-time overhead.</p>
-        </div>
+      <h1 class="conf-title">IMA: An Imputation-based Mixup Augmentation Using SSL for Time Series Data</h1>
+
+      <p class="conf-authors">
+        <a href="../index.html"><strong>Dang Nha Nguyen</strong></a><sup>1,2</sup>,&nbsp;
+        Hai-Dang Nguyen<sup>1</sup>,&nbsp;
+        <a href="https://scholar.google.com/citations?user=NuFoYjkAAAAJ&hl=en" target="_blank" rel="noopener">Khoa Tho Anh Nguyen</a><sup>1</sup>
+      </p>
+      <p class="conf-affils">
+        <sup>1</sup>AI VIETNAM Lab &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+        <sup>2</sup>Vietnam-Korea University of Information and Communication Technology (VKU)<br>
+        <span style="font-size:0.84rem;"><em>arXiv Preprint: IBMA — An Imputation-Based Mixup Augmentation Using Self-Supervised Learning for Time Series Data</em></span>
+      </p>
+
+      <div class="conf-links">
+        <a href="https://arxiv.org/pdf/2511.07930v1" target="_blank" rel="noopener" class="conf-pill-btn conf-pill-btn--primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Paper (arXiv)
+        </a>
+        <a href="https://github.com/dangnha/IMA" target="_blank" rel="noopener" class="conf-pill-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Code (GitHub)
+        </a>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Methodology & Formulation -->
-  <section class="conf-section" id="method">
-    <h2 class="conf-sec-heading conf-sec-heading--left">Two-Stage Framework &amp; Mathematical Formulation</h2>
-    <figure class="figure-card">
-      <img src="../statics/papers/ima/ima_framework.svg" alt="IMA Overall Architecture">
-      <figcaption>
-        <strong>Figure 1 — Architecture of IMA (IBMA):</strong> Stage 1 learns structure-aware reconstruction via self-supervised masking; Stage 2 generates diverse imputed variants and performs synchronized lookback–horizon Mixup for arbitrary downstream LSTF backbones. <em>(Click figure to zoom.)</em>
-      </figcaption>
-    </figure>
+    <div class="paper-layout">
+      <nav class="paper-toc" aria-label="On this page">
+        <p class="paper-toc__label">On this page</p>
+        <ul>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#teaser">Video</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#citation">Citation</a></li>
+        </ul>
+      </nav>
+      <article class="paper-content" aria-label="Research overview">
+        <section class="conf-section" id="abstract">
+          <h2 class="conf-sec-heading">Abstract</h2>
+          <div class="conf-abstract-text">
+            <p>
+              Data augmentation is standard practice in computer vision and natural language processing to mitigate overfitting and improve generalization. However, long-sequence time-series forecasting (LSTF) lacks structure-preserving augmentation methods because point-wise perturbations or naive linear Mixup frequently destroy temporal autocorrelation, phase alignment, and seasonal periodicity. Meanwhile, neural time-series imputation models capture rich temporal structures to recover missing observations, yet have rarely been exploited for generative data diversity.
+            </p>
+            <p>
+              We propose <strong>IMA (IBMA)</strong>, a two-stage data augmentation framework combining <em>Self-Supervised Reconstruction (SSR)</em> pre-training with <em>Imputation-Based Mixup Augmentation</em>. By masking random temporal intervals and reconstructing intrinsic structures prior to convex lookback-and-horizon interpolation, IMA synthesizes realistic, manifold-consistent training trajectories. Extensive experiments across <strong>DLinear</strong> (MLP), <strong>TimesNet</strong> (2D-CNN), and <strong>iTransformer</strong> (Transformer) over six real-world datasets demonstrate consistent accuracy gains in <strong>22 out of 24</strong> configurations against eight augmentation baselines.
+            </p>
+          </div>
 
-    <div class="compare-cards">
-      <div class="math-card" style="margin:0;">
-        <h3 style="margin-top:0;font-size:1.05rem;">Stage 1: Masked SSR Objective</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);">Given $\mathbf{X} \in \mathbb{R}^{L \times d}$ and random binary mask $\mathbf{M}$ hiding index set $\Omega$, imputer $f_\theta$ minimizes:</p>
-        $$\widetilde{\mathbf{X}} = \mathbf{M} \odot \mathbf{X}, \qquad \widehat{\mathbf{X}} = f_\theta(\widetilde{\mathbf{X}})$$
-        $$\mathcal{L}_{\mathrm{recon}} = \frac{1}{|\Omega|} \sum_{(t, j) \in \Omega} \left( X_{t,j} - \widehat{X}_{t,j} \right)^2$$
-      </div>
+          <h3 class="paper-contributions-title">Key contributions</h3>
+          <div class="contrib-grid">
+            <div class="contrib-card">
+              <span class="contrib-card__num">Stage 01 · Pre-Training</span>
+              <h4>Self-Supervised Imputation</h4>
+              <p>Masks random indices $\Omega$ and trains $f_\theta$ via masked MSE $\mathcal{L}_{\mathrm{recon}}$ to capture periodic and cross-channel regularities without downstream labels.</p>
+            </div>
+            <div class="contrib-card">
+              <span class="contrib-card__num">Stage 02 · Synthesis</span>
+              <h4>Manifold-Aligned Mixup</h4>
+              <p>Interpolates SSR-reconstructed windows $(\widehat{\mathbf{X}}_A, \widehat{\mathbf{X}}_B)$ and targets $(\mathbf{Y}_A, \mathbf{Y}_B)$ under $\lambda \sim \mathrm{Beta}(\alpha,\alpha)$ without phase cancellation.</p>
+            </div>
+            <div class="contrib-card">
+              <span class="contrib-card__num">Empirical Impact</span>
+              <h4>22 / 24 LSTF Wins</h4>
+              <p>Plug-and-play across MLP, CNN, and Transformer forecasters on ETTh1/2, ETTm1/2, Illness, and Exchange Rate with zero test-time overhead.</p>
+            </div>
+          </div>
+        </section>
 
-      <div class="math-card" style="margin:0;">
-        <h3 style="margin-top:0;font-size:1.05rem;">Stage 2: Synchronized Imputed Mixup</h3>
-        <p style="font-size:0.88rem;color:var(--text-muted);">Sampling $\lambda \sim \mathrm{Beta}(\alpha, \alpha)$, reconstructed windows and horizons $H \in \{96..720\}$ blend via:</p>
-        $$\widetilde{\mathbf{X}}_{\mathrm{mix}} = \lambda \widehat{\mathbf{X}}_A + (1 - \lambda)\widehat{\mathbf{X}}_B$$
-        $$\mathbf{Y}_{\mathrm{mix}} = \lambda \mathbf{Y}_A + (1 - \lambda)\mathbf{Y}_B$$
-      </div>
-    </div>
-  </section>
+        <section class="conf-section" id="teaser">
+          <h2 class="conf-sec-heading">Video walkthrough</h2>
+          <figure class="paper-video">
+            <div class="conf-teaser-card">
+              <video src="../statics/media/ima_teaser.mp4" poster="../statics/media/ima_teaser_poster.png" preload="none" muted playsinline controls aria-label="IMA algorithm walkthrough"></video>
+            </div>
+            <figcaption class="conf-teaser-caption">
+              <strong>Algorithmic Walkthrough:</strong> Whereas raw linear Mixup cancels out-of-phase periodic peaks, <strong>IMA (IBMA)</strong> first pre-trains a <em>Self-Supervised Reconstruction (SSR)</em> imputer on masked intervals $\Omega$ before performing Beta-distributed Mixup across manifold-aligned sequences and forecast horizons—improving <strong>22 / 24</strong> LSTF benchmarks.
+            </figcaption>
+          </figure>
+        </section>
 
-  <!-- Interactive Backbone & Benchmark Analysis -->
-  <section class="conf-section" id="evaluation">
-    <h2 class="conf-sec-heading conf-sec-heading--left">Model-Agnostic Evaluation Across LSTF Paradigms</h2>
-    <div class="interactive-panel">
-      <div class="hub-selector" id="ima-backbone-tabs">
-        <button type="button" class="hub-btn active" data-backbone="itransformer">iTransformer (Attention)</button>
-        <button type="button" class="hub-btn" data-backbone="timesnet">TimesNet (2D-CNN)</button>
-        <button type="button" class="hub-btn" data-backbone="dlinear">DLinear (MLP)</button>
-      </div>
-      <div id="ima-backbone-detail"></div>
-    </div>
+        <!-- Methodology & Formulation -->
+        <section class="conf-section" id="method">
+          <h2 class="conf-sec-heading">Two-Stage Framework &amp; Mathematical Formulation</h2>
+          <figure class="figure-card">
+            <a class="paper-figure-zoom" href="../statics/papers/ima/ima_framework.svg" data-lightbox="../statics/papers/ima/ima_framework.svg" aria-label="Enlarge figure: IMA Overall Architecture">
+              <img src="../statics/papers/ima/ima_framework.svg" alt="IMA Overall Architecture" loading="lazy">
+            </a>
+            <figcaption>
+              <strong>Figure 1 — Architecture of IMA (IBMA):</strong> Stage 1 learns structure-aware reconstruction via self-supervised masking; Stage 2 generates diverse imputed variants and performs synchronized lookback–horizon Mixup for arbitrary downstream LSTF backbones. <em>(Click figure to zoom.)</em>
+            </figcaption>
+          </figure>
 
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Dataset</th>
-            <th>Domain</th>
-            <th>Sampling</th>
-            <th>Forecast Horizons (H)</th>
-            <th>Key Observation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>ETTh1 &amp; ETTh2</strong></td><td>Electricity Transformer</td><td>1 Hour</td><td>96, 192, 336, 720</td><td>Preserves diurnal &amp; weekly load cycles during Mixup</td></tr>
-          <tr><td><strong>ETTm1 &amp; ETTm2</strong></td><td>Electricity Transformer</td><td>15 Min</td><td>96, 192, 336, 720</td><td>Consistent MSE/MAE gains across fine-grained sub-hourly steps</td></tr>
-          <tr><td><strong>ILI (Illness)</strong></td><td>Epidemiology</td><td>Weekly</td><td>24, 36, 48, 60</td><td>Strongest anti-overfitting gains under severe sample scarcity</td></tr>
-          <tr><td><strong>Exchange Rate</strong></td><td>FX Financial Markets</td><td>Daily</td><td>96, 192, 336, 720</td><td>Stabilizes non-stationary multi-country trend forecasting</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <div class="compare-cards">
+            <div class="math-card" style="margin:0;" tabindex="0" role="region" aria-label="Mathematical formulation">
+              <h3 style="margin-top:0;font-size:1.05rem;">Stage 1: Masked SSR Objective</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted);">Given $\mathbf{X} \in \mathbb{R}^{L \times d}$ and random binary mask $\mathbf{M}$ hiding index set $\Omega$, imputer $f_\theta$ minimizes:</p>
+              $$\widetilde{\mathbf{X}} = \mathbf{M} \odot \mathbf{X}, \qquad \widehat{\mathbf{X}} = f_\theta(\widetilde{\mathbf{X}})$$
+              $$\mathcal{L}_{\mathrm{recon}} = \frac{1}{|\Omega|} \sum_{(t, j) \in \Omega} \left( X_{t,j} - \widehat{X}_{t,j} \right)^2$$
+            </div>
 
-  <!-- Citation -->
-  <section class="conf-section" id="citation" style="padding-bottom:4rem;">
-    <h2 class="conf-sec-heading conf-sec-heading--left">BibTeX</h2>
-    <div class="bibtex-box">
-      <button class="copy-btn" type="button" data-copy-target="ima-bib">Copy</button>
-      <pre id="ima-bib" style="margin:0;">@inproceedings{nguyen2025ima,
+            <div class="math-card" style="margin:0;" tabindex="0" role="region" aria-label="Mathematical formulation">
+              <h3 style="margin-top:0;font-size:1.05rem;">Stage 2: Synchronized Imputed Mixup</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted);">Sampling $\lambda \sim \mathrm{Beta}(\alpha, \alpha)$, reconstructed windows and horizons $H \in \{96..720\}$ blend via:</p>
+              $$\widetilde{\mathbf{X}}_{\mathrm{mix}} = \lambda \widehat{\mathbf{X}}_A + (1 - \lambda)\widehat{\mathbf{X}}_B$$
+              $$\mathbf{Y}_{\mathrm{mix}} = \lambda \mathbf{Y}_A + (1 - \lambda)\mathbf{Y}_B$$
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Backbone & Benchmark Analysis -->
+        <section class="conf-section" id="evaluation">
+          <h2 class="conf-sec-heading">Model-Agnostic Evaluation Across LSTF Paradigms</h2>
+          <div class="interactive-panel">
+            <div class="hub-selector" id="ima-backbone-tabs" role="group" aria-label="Forecasting backbone">
+              <button type="button" class="hub-btn active" data-backbone="itransformer" aria-pressed="true" aria-controls="ima-backbone-detail">iTransformer (Attention)</button>
+              <button type="button" class="hub-btn" data-backbone="timesnet" aria-pressed="false" aria-controls="ima-backbone-detail">TimesNet (2D-CNN)</button>
+              <button type="button" class="hub-btn" data-backbone="dlinear" aria-pressed="false" aria-controls="ima-backbone-detail">DLinear (MLP)</button>
+            </div>
+            <div id="ima-backbone-detail" aria-live="polite"></div>
+          </div>
+
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Forecasting datasets and horizons">
+            <table class="data-table" aria-label="Forecasting datasets and horizons">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Domain</th>
+                  <th>Sampling</th>
+                  <th>Forecast Horizons (H)</th>
+                  <th>Key Observation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>ETTh1 &amp; ETTh2</strong></td><td>Electricity Transformer</td><td>1 Hour</td><td>96, 192, 336, 720</td><td>Preserves diurnal &amp; weekly load cycles during Mixup</td></tr>
+                <tr><td><strong>ETTm1 &amp; ETTm2</strong></td><td>Electricity Transformer</td><td>15 Min</td><td>96, 192, 336, 720</td><td>Consistent MSE/MAE gains across fine-grained sub-hourly steps</td></tr>
+                <tr><td><strong>ILI (Illness)</strong></td><td>Epidemiology</td><td>Weekly</td><td>24, 36, 48, 60</td><td>Strongest anti-overfitting gains under severe sample scarcity</td></tr>
+                <tr><td><strong>Exchange Rate</strong></td><td>FX Financial Markets</td><td>Daily</td><td>96, 192, 336, 720</td><td>Stabilizes non-stationary multi-country trend forecasting</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Citation -->
+        <section class="conf-section" id="citation">
+          <h2 class="conf-sec-heading">BibTeX</h2>
+          <div class="bibtex-box">
+            <button class="copy-btn" type="button" data-copy-target="ima-bib">Copy BibTeX</button>
+            <pre id="ima-bib">@inproceedings{nguyen2025ima,
   title     = {IBMA: An Imputation-Based Mixup Augmentation Using Self-Supervised Learning for Time Series Data},
   author    = {Nguyen, Dang Nha and Nguyen, Hai-Dang and Nguyen, Khoa Tho Anh},
   booktitle = {AAAI 2025 Workshop on AI for Time Series (AI4TS)},
   year      = {2025},
   url       = {https://arxiv.org/abs/2511.07930}
 }</pre>
-    </div>
-  </section>
+          </div>
+        </section>
 
-  <footer class="footer" style="border-top:1px solid var(--border);">
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
     <div class="container">
       <div class="footer__inner">
         <p>&copy; 2026 Dang Nha Nguyen &middot; Conducted at AI VIETNAM Lab.</p>
@@ -236,7 +248,10 @@
         tabs.addEventListener('click', function (e) {
           var btn = e.target.closest('[data-backbone]');
           if (!btn) return;
-          tabs.querySelectorAll('.hub-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          tabs.querySelectorAll('.hub-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
           render(btn.getAttribute('data-backbone'));
         });
       }

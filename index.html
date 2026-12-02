@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="header">
     <nav class="nav">
       <a href="#" class="nav__brand">
@@ -19,8 +20,8 @@
         Dang-Nha Nguyen
       </a>
 
-      <ul class="nav__links">
-        <li><a href="#about" class="active">About</a></li>
+      <ul class="nav__links" id="site-navigation">
+        <li><a href="#about" class="active" aria-current="location">About</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#blog">Blog</a></li>
@@ -34,18 +35,18 @@
           <svg class="theme-toggle__icon theme-toggle__icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="theme-toggle__icon theme-toggle__icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="nav__toggle" aria-label="Toggle menu">
+        <button class="nav__toggle" type="button" aria-label="Menu" aria-controls="site-navigation" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- ================================================================
          1. ACADEMIC PROFILE & RECENT NEWS
          ================================================================ -->
-    <section id="about" class="profile-hero">
+    <section id="about" tabindex="-1" class="profile-hero">
       <div class="container">
         <div class="profile-hero__grid">
           <div>
@@ -164,15 +165,15 @@
     <!-- ================================================================
          2. SELECTED PUBLICATIONS
          ================================================================ -->
-    <section id="publications" class="section section--alt">
+    <section id="publications" tabindex="-1" class="section section--alt">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Publications</h2>
-          <div class="filter-bar" id="pub-filters">
-            <button class="filter-pill active" data-filter="all">All (5)</button>
-            <button class="filter-pill" data-filter="main">Main (3)</button>
-            <button class="filter-pill" data-filter="vision">Vision &amp; Multimodal (2)</button>
-            <button class="filter-pill" data-filter="ts-opt">Time Series &amp; Optimization (2)</button>
+          <div class="filter-bar" id="pub-filters" role="group" aria-label="Filter publications">
+            <button class="filter-pill active" aria-pressed="true" data-filter="all">All (5)</button>
+            <button class="filter-pill" aria-pressed="false" data-filter="main">Main (3)</button>
+            <button class="filter-pill" aria-pressed="false" data-filter="vision">Vision &amp; Multimodal (2)</button>
+            <button class="filter-pill" aria-pressed="false" data-filter="ts-opt">Time Series &amp; Optimization (2)</button>
           </div>
         </div>
 
@@ -183,7 +184,7 @@
     <!-- ================================================================
          3. EDUCATION & RESEARCH EXPERIENCE
          ================================================================ -->
-    <section id="experience" class="section">
+    <section id="experience" tabindex="-1" class="section">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Experience &amp; Education</h2>
@@ -279,7 +280,7 @@
     <!-- ================================================================
          4. RESEARCH BLOG
          ================================================================ -->
-    <section id="blog" class="section section--alt">
+    <section id="blog" tabindex="-1" class="section section--alt">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Blog</h2>
@@ -293,7 +294,7 @@
     <!-- ================================================================
          5. CREATIVE RESEARCH MEDIA (@Percept2Act & @ZenithNguyenDN)
          ================================================================ -->
-    <section id="media" class="section">
+    <section id="media" tabindex="-1" class="section">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Percept2Act</h2>
@@ -349,17 +350,17 @@
     <!-- ================================================================
          6. TEACHING SLIDES
          ================================================================ -->
-    <section id="teaching" class="section section--alt">
+    <section id="teaching" tabindex="-1" class="section section--alt">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Teaching</h2>
-          <div class="filter-bar" id="teaching-filters">
-            <button class="filter-pill active" data-topic="featured">Featured (6)</button>
-            <button class="filter-pill" data-topic="all">All (18)</button>
-            <button class="filter-pill" data-topic="vision">Vision &amp; VLM (8)</button>
-            <button class="filter-pill" data-topic="graph-rl">GNN, RL &amp; RecSys (3)</button>
-            <button class="filter-pill" data-topic="nlp">NLP (1)</button>
-            <button class="filter-pill" data-topic="mlops">MLOps &amp; Cloud (6)</button>
+          <div class="filter-bar" id="teaching-filters" role="group" aria-label="Filter teaching materials">
+            <button class="filter-pill active" aria-pressed="true" data-topic="featured">Featured (6)</button>
+            <button class="filter-pill" aria-pressed="false" data-topic="all">All (18)</button>
+            <button class="filter-pill" aria-pressed="false" data-topic="vision">Vision &amp; VLM (8)</button>
+            <button class="filter-pill" aria-pressed="false" data-topic="graph-rl">GNN, RL &amp; RecSys (3)</button>
+            <button class="filter-pill" aria-pressed="false" data-topic="nlp">NLP (1)</button>
+            <button class="filter-pill" aria-pressed="false" data-topic="mlops">MLOps &amp; Cloud (6)</button>
           </div>
         </div>
 

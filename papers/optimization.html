@@ -10,15 +10,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body class="paper-page">
+  <a class="skip-link" href="#paper-main">Skip to paper</a>
   <header class="conf-topbar">
     <div class="conf-topbar__inner">
-      <a href="../index.html#publications" class="conf-topbar__home">&larr; Dang-Nha Nguyen</a>
-      <div class="conf-topbar__research">
-        <a href="sage-au.html" class="conf-research-pill">SAGE-AU (ESWA Q1)</a>
-        <a href="ima.html" class="conf-research-pill">IMA (AAAI'25)</a>
-        <a href="optimization.html" class="conf-research-pill active">Rail Hub Opt (JIEM Q2)</a>
-      </div>
+      <a href="../index.html#publications" class="conf-topbar__home">Portfolio</a>
+      <nav class="conf-topbar__research" aria-label="Selected papers">
+        <a href="sage-au.html" class="conf-research-pill">SAGE-AU</a>
+        <a href="ima.html" class="conf-research-pill">IMA</a>
+        <a href="optimization.html" class="conf-research-pill active" aria-current="page">Rail Hub Location</a>
+      </nav>
       <button class="theme-toggle" aria-label="Toggle dark mode">
         <svg class="theme-toggle__icon theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <svg class="theme-toggle__icon theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -26,153 +27,156 @@
     </div>
   </header>
 
-  <section class="conf-hero">
-    <div class="conf-venue-banner">
-      <span class="badge badge--published">Published &middot; Q2</span>
-      <span>Journal of Industrial Engineering and Management (JIEM 2025, Vol. 18(3): 577–593)</span>
-    </div>
-
-    <h1 class="conf-title">Multi-Objective Metaheuristics for Hub Location Problem: A Case Study of Rail Network Planning</h1>
-
-    <p class="conf-authors">
-      Nam Pham-Van<sup>1</sup>,&nbsp;
-      <a href="../index.html"><strong>Nha Nguyen-Dang</strong></a><sup>1</sup>,&nbsp;
-      <a href="https://scholar.google.com/citations?user=hKGZToAAAAAJ&hl=en" target="_blank" rel="noopener">Ornurai Sangsawang</a><sup>2</sup>,&nbsp;
-      <a href="https://scholar.google.co.th/citations?user=DLLxPLgAAAAJ&hl=en" target="_blank" rel="noopener">Sunarin Chanta</a><sup>2,*</sup>
-    </p>
-    <p class="conf-affils">
-      <sup>1</sup>Vietnam-Korea University of Information and Communication Technology (VKU), Vietnam<br>
-      <sup>2</sup>King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding Author
-    </p>
-
-    <div class="conf-links">
-      <a href="https://doi.org/10.3926/jiem.8938" target="_blank" rel="noopener" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Journal DOI
-      </a>
-      <a href="https://github.com/dangnha/TabuSearch-USApHMP-.git" target="_blank" rel="noopener" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        Code (GitHub)
-      </a>
-      <a href="#teaser" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        MOTS Step-by-Step Video
-      </a>
-      <a href="#explorer" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-        Thai Rail Explorer
-      </a>
-      <a href="#citation" class="conf-pill-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        BibTeX
-      </a>
-    </div>
-  </section>
-
-  <!-- Step-by-Step MOTS Algorithmic Video -->
-  <section class="conf-teaser-wrap" id="teaser">
-    <div class="conf-teaser-card">
-      <video src="../statics/media/optimization_teaser.mp4" poster="../statics/media/optimization_teaser_poster.png" autoplay loop muted playsinline controls></video>
-    </div>
-    <p class="conf-teaser-caption">
-      <strong>Step-by-Step MOTS Execution:</strong> (1) Flow-weight-ranked hub initialization $\{4,7\}$ &amp; nearest-hub permutation array $\to$ (2) $2(n-p)$ hub-swap neighborhood generation $\to$ (3) Pareto dominance pruning $\to$ (4) Tabu tenure update ($L=15$) &amp; transition to next non-dominated hub configuration.
-    </p>
-  </section>
-
-  <!-- Centered Tinted Abstract Band -->
-  <section class="conf-abstract-band" id="abstract">
-    <div class="conf-abstract-inner">
-      <h2 class="conf-sec-heading">Abstract</h2>
-      <div class="conf-abstract-text">
-        <p>
-          Hub location problems play a central role in rail transportation network planning, where central transit hubs consolidate passenger flows to achieve economies of scale while trading off capital/routing costs against passenger service times. We formulate a non-linear bi-objective capacitated Hub Location Problem ($O(N^4)$ decision variables) that simultaneously minimizes <strong>total transportation cost ($Z_1$)</strong>—comprising collection, $\alpha$-discounted inter-hub trunk transfer, distribution, and fixed hub establishment costs—and minimizes <strong>maximum passenger travel time ($Z_2$)</strong> including $\beta$-discounted trunk travel and hub transfer delays ($S_k + S_m$).
-        </p>
-        <p>
-          To solve real-world national rail instances, we develop and statistically benchmark a custom <strong>Multi-Objective Tabu Search (MOTS)</strong> algorithm against <strong>NSGA-II</strong> on Thailand’s Northern Railway Corridor (<strong>Bangkok – Chiang Mai, $n = 54$ candidate stations, $p \in \{2,\dots,10\}$ hubs</strong>). Results reveal statistically equivalent Pareto optimality ($p > 0.05$), with MOTS achieving lower mean bottleneck travel times ($409.42$ min) and NSGA-II providing broader Pareto diversity and consistent runtime ($\text{SD} = 4.67\text{s}$).
-        </p>
+  <main id="paper-main" tabindex="-1">
+    <header class="conf-hero">
+      <div class="conf-venue-banner">
+        <span class="badge badge--published">Published &middot; Q2</span>
+        <span>Journal of Industrial Engineering and Management (JIEM 2025, Vol. 18(3): 577–593)</span>
       </div>
 
-      <div class="contrib-grid">
-        <div class="contrib-card">
-          <span class="contrib-card__num">Formulation</span>
-          <h3>Bi-Objective Rail HLP</h3>
-          <p>Models capacitated single-allocation railway routing ($H_k$) balancing $Z_1$ total Baht expenditure against non-linear $Z_2$ worst-case passenger travel &amp; transfer delay.</p>
-        </div>
-        <div class="contrib-card">
-          <span class="contrib-card__num">Algorithm · MOTS</span>
-          <h3>Dominance Tabu Search</h3>
-          <p>Combines total-flow-ranked initialization, $2(n-p)$ hub-swap intensification, two-pass dominance filtering, and $L=15$ tabu memory to escape local optima.</p>
-        </div>
-        <div class="contrib-card">
-          <span class="contrib-card__num">Real-World Case</span>
-          <h3>Bangkok–Chiang Mai</h3>
-          <p>Evaluated across 54 candidate stations ($p=2\dots10$), delivering actionable cost–service trade-off frontiers for railway policymakers.</p>
-        </div>
+      <h1 class="conf-title">Multi-Objective Metaheuristics for Hub Location Problem: A Case Study of Rail Network Planning</h1>
+
+      <p class="conf-authors">
+        Nam Pham-Van<sup>1</sup>,&nbsp;
+        <a href="../index.html"><strong>Nha Nguyen-Dang</strong></a><sup>1</sup>,&nbsp;
+        <a href="https://scholar.google.com/citations?user=hKGZToAAAAAJ&hl=en" target="_blank" rel="noopener">Ornurai Sangsawang</a><sup>2</sup>,&nbsp;
+        <a href="https://scholar.google.co.th/citations?user=DLLxPLgAAAAJ&hl=en" target="_blank" rel="noopener">Sunarin Chanta</a><sup>2,*</sup>
+      </p>
+      <p class="conf-affils">
+        <sup>1</sup>Vietnam-Korea University of Information and Communication Technology (VKU), Vietnam<br>
+        <sup>2</sup>King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding Author
+      </p>
+
+      <div class="conf-links">
+        <a href="https://doi.org/10.3926/jiem.8938" target="_blank" rel="noopener" class="conf-pill-btn conf-pill-btn--primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Journal DOI
+        </a>
+        <a href="https://github.com/dangnha/TabuSearch-USApHMP-.git" target="_blank" rel="noopener" class="conf-pill-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Code (GitHub)
+        </a>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Mathematical Model & Solver Architecture -->
-  <section class="conf-section" id="model">
-    <h2 class="conf-sec-heading conf-sec-heading--left">Mathematical Model &amp; Metaheuristic Solvers</h2>
-    <figure class="figure-card">
-      <img src="../statics/papers/optimization/opt_framework.svg" alt="Optimization Framework">
-      <figcaption>
-        <strong>Figure 1 — Capacitated Railway Hub Model &amp; Dual Metaheuristics:</strong> Left: Thailand Northern Rail Network ($n=54$) with trunk discounts $\alpha, \beta$ and hub delays $S_k$. Middle: Algorithmic pipelines of MOTS and NSGA-II. Right: Resulting non-dominated Pareto trade-off frontier. <em>(Click figure to zoom.)</em>
-      </figcaption>
-    </figure>
+    <div class="paper-layout">
+      <nav class="paper-toc" aria-label="On this page">
+        <p class="paper-toc__label">On this page</p>
+        <ul>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#teaser">Video</a></li>
+          <li><a href="#model">Model and solvers</a></li>
+          <li><a href="#explorer">Rail case study</a></li>
+          <li><a href="#citation">Citation</a></li>
+        </ul>
+      </nav>
+      <article class="paper-content" aria-label="Research overview">
+        <section class="conf-section" id="abstract">
+          <h2 class="conf-sec-heading">Abstract</h2>
+          <div class="conf-abstract-text">
+            <p>
+              Hub location problems play a central role in rail transportation network planning, where central transit hubs consolidate passenger flows to achieve economies of scale while trading off capital/routing costs against passenger service times. We formulate a non-linear bi-objective capacitated Hub Location Problem ($O(N^4)$ decision variables) that simultaneously minimizes <strong>total transportation cost ($Z_1$)</strong>—comprising collection, $\alpha$-discounted inter-hub trunk transfer, distribution, and fixed hub establishment costs—and minimizes <strong>maximum passenger travel time ($Z_2$)</strong> including $\beta$-discounted trunk travel and hub transfer delays ($S_k + S_m$).
+            </p>
+            <p>
+              To solve real-world national rail instances, we develop and statistically benchmark a custom <strong>Multi-Objective Tabu Search (MOTS)</strong> algorithm against <strong>NSGA-II</strong> on Thailand’s Northern Railway Corridor (<strong>Bangkok – Chiang Mai, $n = 54$ candidate stations, $p \in \{2,\dots,10\}$ hubs</strong>). Results reveal statistically equivalent Pareto optimality ($p > 0.05$), with MOTS achieving lower mean bottleneck travel times ($409.42$ min) and NSGA-II providing broader Pareto diversity and consistent runtime ($\text{SD} = 4.67\text{s}$).
+            </p>
+          </div>
 
-    <div class="math-card">
-      $$\min Z_1 = \sum_{i=1}^{n}\sum_{k=1}^{n}\sum_{m=1}^{n}\sum_{j=1}^{n} W_{ij}\!\left(C_{ik} + \alpha C_{km} + C_{mj}\right) X_{ij}^{km} + \sum_{k=1}^{n} F_k X_k$$
-      $$\min Z_2 = \max_{i,k,m,j} \left\{ \left(T_{ik} + \beta T_{km} + T_{mj} + S_k + S_m\right) X_{ij}^{km} \right\}$$
-      $$\text{s.t.}\quad \sum_{k,m} X_{ij}^{km} = 1\;\forall i,j,\quad X_{ij}^{km} \le X_k,\quad X_{ij}^{km} \le X_m,\quad \sum_{i,m,j} W_{ij}X_{ij}^{km} + \sum_{i,l,j} W_{ij}X_{ij}^{lk} \le H_k X_k,\quad \sum_{k=1}^{n} X_k = p$$
-    </div>
-  </section>
+          <h3 class="paper-contributions-title">Key contributions</h3>
+          <div class="contrib-grid">
+            <div class="contrib-card">
+              <span class="contrib-card__num">Formulation</span>
+              <h4>Bi-Objective Rail HLP</h4>
+              <p>Models capacitated single-allocation railway routing ($H_k$) balancing $Z_1$ total Baht expenditure against non-linear $Z_2$ worst-case passenger travel &amp; transfer delay.</p>
+            </div>
+            <div class="contrib-card">
+              <span class="contrib-card__num">Algorithm · MOTS</span>
+              <h4>Dominance Tabu Search</h4>
+              <p>Combines total-flow-ranked initialization, $2(n-p)$ hub-swap intensification, two-pass dominance filtering, and $L=15$ tabu memory to escape local optima.</p>
+            </div>
+            <div class="contrib-card">
+              <span class="contrib-card__num">Real-World Case</span>
+              <h4>Bangkok–Chiang Mai</h4>
+              <p>Evaluated across 54 candidate stations ($p=2\dots10$), delivering actionable cost–service trade-off frontiers for railway policymakers.</p>
+            </div>
+          </div>
+        </section>
 
-  <!-- Interactive Case Study Explorer -->
-  <section class="conf-section" id="explorer">
-    <h2 class="conf-sec-heading conf-sec-heading--left">Interactive Case Study: Bangkok–Chiang Mai Corridor ($n=54$)</h2>
-    <p style="font-size:0.95rem;color:var(--text-muted);margin-bottom:1rem;">
-      Select the number of opened railway hubs $p \in \{2, \dots, 10\}$ to inspect exact solutions from <strong>Table 1</strong> of our JIEM 2025 paper:
-    </p>
-    <div class="interactive-panel">
-      <div class="hub-selector" id="hub-p-selector">
-        <button type="button" class="hub-btn" data-p="2">p = 2</button>
-        <button type="button" class="hub-btn" data-p="3">p = 3</button>
-        <button type="button" class="hub-btn" data-p="4">p = 4</button>
-        <button type="button" class="hub-btn active" data-p="5">p = 5</button>
-        <button type="button" class="hub-btn" data-p="6">p = 6</button>
-        <button type="button" class="hub-btn" data-p="7">p = 7</button>
-        <button type="button" class="hub-btn" data-p="8">p = 8</button>
-        <button type="button" class="hub-btn" data-p="9">p = 9</button>
-        <button type="button" class="hub-btn" data-p="10">p = 10</button>
-      </div>
-      <div class="compare-cards" id="hub-comparison-output"></div>
-    </div>
+        <section class="conf-section" id="teaser">
+          <h2 class="conf-sec-heading">Video walkthrough</h2>
+          <figure class="paper-video">
+            <div class="conf-teaser-card">
+              <video src="../statics/media/optimization_teaser.mp4" poster="../statics/media/optimization_teaser_poster.png" preload="none" muted playsinline controls aria-label="MOTS algorithm walkthrough"></video>
+            </div>
+            <figcaption class="conf-teaser-caption">
+              <strong>Step-by-Step MOTS Execution:</strong> (1) Flow-weight-ranked hub initialization $\{4,7\}$ &amp; nearest-hub permutation array $\to$ (2) $2(n-p)$ hub-swap neighborhood generation $\to$ (3) Pareto dominance pruning $\to$ (4) Tabu tenure update ($L=15$) &amp; transition to next non-dominated hub configuration.
+            </figcaption>
+          </figure>
+        </section>
 
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Metric (p = 2..10)</th><th>Algorithm</th><th>Mean</th><th>Std. Dev.</th><th>t-Stat</th><th>p-Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td rowspan="2"><strong>Total Cost Z₁ (THB)</strong></td><td>MOTS</td><td>16,008,298.56</td><td>6,438,273.64</td><td rowspan="2">0.251</td><td rowspan="2">0.805</td></tr>
-          <tr class="highlight-row"><td>NSGA-II</td><td><strong>15,253,347.56</strong></td><td>6,311,854.05</td></tr>
-          <tr class="highlight-row"><td rowspan="2"><strong>Max Travel Time Z₂ (min)</strong></td><td>MOTS</td><td><strong>409.42</strong></td><td>91.19</td><td rowspan="2">-1.321</td><td rowspan="2">0.205</td></tr>
-          <tr><td>NSGA-II</td><td>460.58</td><td>72.05</td></tr>
-          <tr><td rowspan="2"><strong>Runtime (s)</strong></td><td>MOTS</td><td><strong>178.02</strong></td><td>188.66</td><td rowspan="2">-1.301</td><td rowspan="2">0.212</td></tr>
-          <tr><td>NSGA-II</td><td>259.89</td><td><strong>4.67</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <!-- Mathematical Model & Solver Architecture -->
+        <section class="conf-section" id="model">
+          <h2 class="conf-sec-heading">Mathematical Model &amp; Metaheuristic Solvers</h2>
+          <figure class="figure-card">
+            <a class="paper-figure-zoom" href="../statics/papers/optimization/opt_framework.svg" data-lightbox="../statics/papers/optimization/opt_framework.svg" aria-label="Enlarge figure: Optimization Framework">
+              <img src="../statics/papers/optimization/opt_framework.svg" alt="Optimization Framework" loading="lazy">
+            </a>
+            <figcaption>
+              <strong>Figure 1 — Capacitated Railway Hub Model &amp; Dual Metaheuristics:</strong> Left: Thailand Northern Rail Network ($n=54$) with trunk discounts $\alpha, \beta$ and hub delays $S_k$. Middle: Algorithmic pipelines of MOTS and NSGA-II. Right: Resulting non-dominated Pareto trade-off frontier. <em>(Click figure to zoom.)</em>
+            </figcaption>
+          </figure>
 
-  <!-- BibTeX -->
-  <section class="conf-section" id="citation" style="padding-bottom:4rem;">
-    <h2 class="conf-sec-heading conf-sec-heading--left">BibTeX</h2>
-    <div class="bibtex-box">
-      <button class="copy-btn" type="button" data-copy-target="opt-bib">Copy</button>
-      <pre id="opt-bib" style="margin:0;">@article{phamvan2025multiobjective,
+          <div class="math-card" tabindex="0" role="region" aria-label="Mathematical formulation">
+            $$\min Z_1 = \sum_{i=1}^{n}\sum_{k=1}^{n}\sum_{m=1}^{n}\sum_{j=1}^{n} W_{ij}\!\left(C_{ik} + \alpha C_{km} + C_{mj}\right) X_{ij}^{km} + \sum_{k=1}^{n} F_k X_k$$
+            $$\min Z_2 = \max_{i,k,m,j} \left\{ \left(T_{ik} + \beta T_{km} + T_{mj} + S_k + S_m\right) X_{ij}^{km} \right\}$$
+            $$\text{s.t.}\quad \sum_{k,m} X_{ij}^{km} = 1\;\forall i,j,\quad X_{ij}^{km} \le X_k,\quad X_{ij}^{km} \le X_m,\quad \sum_{i,m,j} W_{ij}X_{ij}^{km} + \sum_{i,l,j} W_{ij}X_{ij}^{lk} \le H_k X_k,\quad \sum_{k=1}^{n} X_k = p$$
+          </div>
+        </section>
+
+        <!-- Interactive Case Study Explorer -->
+        <section class="conf-section" id="explorer">
+          <h2 class="conf-sec-heading">Interactive Case Study: Bangkok–Chiang Mai Corridor ($n=54$)</h2>
+          <p style="font-size:0.95rem;color:var(--text-muted);margin-bottom:1rem;">
+            Select the number of opened railway hubs $p \in \{2, \dots, 10\}$ to inspect exact solutions from <strong>Table 1</strong> of our JIEM 2025 paper:
+          </p>
+          <div class="interactive-panel">
+            <div class="hub-selector" id="hub-p-selector" role="group" aria-label="Number of hubs">
+              <button type="button" class="hub-btn" data-p="2" aria-pressed="false" aria-controls="hub-comparison-output">p = 2</button>
+              <button type="button" class="hub-btn" data-p="3" aria-pressed="false" aria-controls="hub-comparison-output">p = 3</button>
+              <button type="button" class="hub-btn" data-p="4" aria-pressed="false" aria-controls="hub-comparison-output">p = 4</button>
+              <button type="button" class="hub-btn active" data-p="5" aria-pressed="true" aria-controls="hub-comparison-output">p = 5</button>
+              <button type="button" class="hub-btn" data-p="6" aria-pressed="false" aria-controls="hub-comparison-output">p = 6</button>
+              <button type="button" class="hub-btn" data-p="7" aria-pressed="false" aria-controls="hub-comparison-output">p = 7</button>
+              <button type="button" class="hub-btn" data-p="8" aria-pressed="false" aria-controls="hub-comparison-output">p = 8</button>
+              <button type="button" class="hub-btn" data-p="9" aria-pressed="false" aria-controls="hub-comparison-output">p = 9</button>
+              <button type="button" class="hub-btn" data-p="10" aria-pressed="false" aria-controls="hub-comparison-output">p = 10</button>
+            </div>
+            <div class="compare-cards" id="hub-comparison-output" aria-live="polite"></div>
+          </div>
+
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Statistical comparison of MOTS and NSGA-II">
+            <table class="data-table" aria-label="Statistical comparison of MOTS and NSGA-II">
+              <thead>
+                <tr><th>Metric (p = 2..10)</th><th>Algorithm</th><th>Mean</th><th>Std. Dev.</th><th>t-Stat</th><th>p-Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="2"><strong>Total Cost Z₁ (THB)</strong></td><td>MOTS</td><td>16,008,298.56</td><td>6,438,273.64</td><td rowspan="2">0.251</td><td rowspan="2">0.805</td></tr>
+                <tr><td>NSGA-II</td><td class="highlight-cell"><strong>15,253,347.56</strong></td><td>6,311,854.05</td></tr>
+                <tr><td rowspan="2"><strong>Max Travel Time Z₂ (min)</strong></td><td>MOTS</td><td class="highlight-cell"><strong>409.42</strong></td><td>91.19</td><td rowspan="2">-1.321</td><td rowspan="2">0.205</td></tr>
+                <tr><td>NSGA-II</td><td>460.58</td><td>72.05</td></tr>
+                <tr><td rowspan="2"><strong>Runtime (s)</strong></td><td>MOTS</td><td class="highlight-cell"><strong>178.02</strong></td><td>188.66</td><td rowspan="2">-1.301</td><td rowspan="2">0.212</td></tr>
+                <tr><td>NSGA-II</td><td>259.89</td><td class="highlight-cell"><strong>4.67</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BibTeX -->
+        <section class="conf-section" id="citation">
+          <h2 class="conf-sec-heading">BibTeX</h2>
+          <div class="bibtex-box">
+            <button class="copy-btn" type="button" data-copy-target="opt-bib">Copy BibTeX</button>
+            <pre id="opt-bib">@article{phamvan2025multiobjective,
   title   = {Multi-objective metaheuristics for hub location problem: A case study of rail network planning},
   author  = {Pham-Van, Nam and Nguyen-Dang, Nha and Sangsawang, Ornurai and Chanta, Sunarin},
   journal = {Journal of Industrial Engineering and Management},
@@ -182,10 +186,14 @@
   year    = {2025},
   doi     = {10.3926/jiem.8938}
 }</pre>
-    </div>
-  </section>
+          </div>
+        </section>
 
-  <footer class="footer" style="border-top:1px solid var(--border);">
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
     <div class="container">
       <div class="footer__inner">
         <p>&copy; 2026 Dang Nha Nguyen &middot; Funded by NSRF &amp; KMUTNB (KMUTNB-FF-67-B-52).</p>
@@ -240,7 +248,10 @@
         sel.addEventListener('click', function (e) {
           var btn = e.target.closest('[data-p]');
           if (!btn) return;
-          sel.querySelectorAll('.hub-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          sel.querySelectorAll('.hub-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
           renderHub(btn.getAttribute('data-p'));
         });
       }

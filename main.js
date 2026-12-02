@@ -21,13 +21,31 @@
   var navToggle = document.querySelector('.nav__toggle');
   var navLinks = document.querySelector('.nav__links');
   if (navToggle && navLinks) {
+    function setMenuOpen(open) {
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+
     navToggle.addEventListener('click', function () {
-      navLinks.classList.toggle('open');
+      var open = !navLinks.classList.contains('open');
+      setMenuOpen(open);
+      if (open) navLinks.querySelector('a').focus();
     });
     navLinks.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
+        if (!navLinks.classList.contains('open')) return;
+        setMenuOpen(false);
+        var section = link.hash && link.getAttribute('href').startsWith('#')
+          ? document.getElementById(link.hash.slice(1)) : null;
+        if (section) section.focus({ preventScroll: true });
       });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -35,24 +53,30 @@
   var sections = document.querySelectorAll('section[id]');
   var navItems = document.querySelectorAll('.nav__links a[href^="#"]');
   if (sections.length && navItems.length) {
-    window.addEventListener('scroll', function () {
-      var scrollPos = window.scrollY + 120;
-      sections.forEach(function (sec) {
-        var top = sec.offsetTop;
-        var height = sec.offsetHeight;
-        var id = sec.getAttribute('id');
-        if (scrollPos >= top && scrollPos < top + height) {
-          navItems.forEach(function (a) {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-          });
-        }
+    var header = document.querySelector('.header');
+    function updateActiveSection() {
+      var currentId = sections[0].id;
+      var marker = (header ? header.offsetHeight : 0) + 32;
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= marker) currentId = section.id;
       });
-    }, { passive: true });
+      navItems.forEach(function (link) {
+        var active = link.hash === '#' + currentId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('pageshow', updateActiveSection);
   }
 
   /* --- 4. Publications Renderer & Filter --- */
   var pubGrid = document.getElementById('publications-grid');
   var activeFilter = 'all';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reduceMotion.addEventListener('change', renderPublications);
 
   function renderPublications() {
     if (!pubGrid || !window.PAPERS) return;
@@ -63,12 +87,12 @@
 
     pubGrid.innerHTML = list.map(function (p) {
       var posterAttr = p.poster ? ' poster="' + p.poster + '"' : '';
-      var mediaContent = p.video
+      var mediaContent = p.video && !reduceMotion.matches
         ? '<video src="' + p.video + '"' + posterAttr + ' autoplay loop muted playsinline preload="metadata"></video>'
-        : (p.poster ? '<img src="' + p.poster + '" alt="' + p.title + '">' : '');
+        : (p.poster ? '<img src="' + p.poster + '" alt="" loading="lazy">' : '');
 
       var mediaWrapper = p.hasWebpage
-        ? '<a class="pub-row__media" href="' + p.page + '">' + mediaContent + '</a>'
+        ? '<a class="pub-row__media" href="' + p.page + '" aria-labelledby="paper-' + p.slug + '">' + mediaContent + '</a>'
         : '<div class="pub-row__media">' + mediaContent + '</div>';
 
       var titleHtml = p.hasWebpage
@@ -90,7 +114,7 @@
                 '<span class="pub-venue-tag">' + p.venue + '</span>' +
                 '<span class="pub-row__status pub-row__status--' + p.statusClass + '">' + p.status + '</span>' +
               '</div>' +
-              '<h3 class="pub-row__title">' + titleHtml + '</h3>' +
+              '<h3 class="pub-row__title" id="paper-' + p.slug + '">' + titleHtml + '</h3>' +
               '<p class="pub-row__authors">' + p.authors + '</p>' +
               '<p class="pub-row__tldr">' + p.summary + '</p>' +
             '</div>' +
@@ -114,6 +138,7 @@
       activeFilter = btn.getAttribute('data-filter');
       pubFilterBar.querySelectorAll('.filter-pill').forEach(function (el) {
         el.classList.toggle('active', el === btn);
+        el.setAttribute('aria-pressed', String(el === btn));
       });
       renderPublications();
     });
@@ -205,6 +230,7 @@
       var topic = btn.getAttribute('data-topic');
       teachingFilterBar.querySelectorAll('.filter-pill').forEach(function (el) {
         el.classList.toggle('active', el === btn);
+        el.setAttribute('aria-pressed', String(el === btn));
       });
       teachingCards.forEach(function (card) {
         var match = false;
@@ -271,41 +297,35 @@
     });
   }
 
+
   /* --- 9. Image Lightbox --- */
-  var lightbox = document.createElement('div');
+  var lightbox = document.createElement('dialog');
   lightbox.className = 'lightbox';
-  lightbox.setAttribute('aria-hidden', 'true');
+  lightbox.setAttribute('aria-label', 'Expanded figure');
   lightbox.innerHTML =
-    '<button class="lightbox__close" type="button" aria-label="Close">&times;</button>' +
-    '<img class="lightbox__img" alt="Expanded figure">';
+    '<button class="lightbox__close" type="button" aria-label="Close figure" autofocus>&times;</button>' +
+    '<img class="lightbox__img" alt="">';
   document.body.appendChild(lightbox);
   var lightboxImg = lightbox.querySelector('.lightbox__img');
 
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-  }
-
   document.addEventListener('click', function (e) {
-    var imgTrigger = e.target.closest('.figure-card img, [data-lightbox]');
-    if (imgTrigger) {
-      var src = imgTrigger.getAttribute('data-lightbox') || imgTrigger.getAttribute('src');
-      if (src) {
-        lightboxImg.src = src;
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-      }
+    if (e.target === lightbox || e.target.closest('.lightbox__close')) {
+      lightbox.close();
       return;
     }
-    if (e.target.closest('.lightbox')) {
-      closeLightbox();
-    }
+
+    var trigger = e.target.closest('[data-lightbox]') || e.target.closest('.figure-card img');
+    if (!trigger || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var source = trigger.getAttribute('data-lightbox') || trigger.getAttribute('src');
+    if (!source) return;
+    e.preventDefault();
+    var image = trigger.matches('img') ? trigger : trigger.querySelector('img');
+    lightboxImg.src = source;
+    lightboxImg.alt = image ? image.alt : '';
+    lightbox.showModal();
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closeBibModal();
-      closeLightbox();
-    }
+    if (e.key === 'Escape') closeBibModal();
   });
 })();
