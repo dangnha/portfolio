@@ -65,7 +65,7 @@
       var posterAttr = p.poster ? ' poster="' + p.poster + '"' : '';
       var mediaContent = p.video
         ? '<video src="' + p.video + '"' + posterAttr + ' autoplay loop muted playsinline preload="metadata"></video>'
-        : (p.poster ? '<img src="' + p.poster + '" alt="' + p.shortTitle + '">' : '');
+        : (p.poster ? '<img src="' + p.poster + '" alt="' + p.title + '">' : '');
 
       var mediaWrapper = p.hasWebpage
         ? '<a class="pub-row__media" href="' + p.page + '">' + mediaContent + '</a>'
@@ -75,21 +75,11 @@
         ? '<a href="' + p.page + '">' + p.title + '</a>'
         : p.title;
 
-      var metricsHtml = (p.metrics || []).map(function (m) {
-        return '<span class="pub-metric">' + m + '</span>';
-      }).join('');
-
       var linkBtns = (p.links || []).map(function (l) {
         var cls = l.primary ? 'pub-btn pub-btn--primary' : 'pub-btn';
         var target = l.internal ? '' : ' target="_blank" rel="noopener"';
         return '<a class="' + cls + '" href="' + l.url + '"' + target + '>' + l.label + '</a>';
       }).join('');
-
-      var nonPublicBadge = p.nonPublicLabel
-        ? '<span class="pub-btn pub-btn--muted">' + p.nonPublicLabel + '</span>'
-        : '';
-
-      var bibLabel = p.bibtexPending ? 'Citation (Pending)' : 'BibTeX';
 
       return (
         '<article class="pub-row">' +
@@ -97,20 +87,16 @@
           '<div class="pub-row__body">' +
             '<div>' +
               '<div class="pub-row__meta">' +
-                '<span class="pub-row__status pub-row__status--' + p.statusClass + '">' + p.status + '</span>' +
                 '<span class="pub-venue-tag">' + p.venue + '</span>' +
-                '<span class="pub-rank-pill">' + p.venueRank + '</span>' +
-                '<span class="pub-role-pill">' + p.roleBadge + '</span>' +
+                '<span class="pub-row__status pub-row__status--' + p.statusClass + '">' + p.status + '</span>' +
               '</div>' +
               '<h3 class="pub-row__title">' + titleHtml + '</h3>' +
               '<p class="pub-row__authors">' + p.authors + '</p>' +
-              '<p class="pub-row__tldr">' + p.tldr + '</p>' +
-              '<div class="pub-row__metrics">' + metricsHtml + '</div>' +
+              '<p class="pub-row__tldr">' + p.summary + '</p>' +
             '</div>' +
             '<div class="pub-row__actions">' +
               linkBtns +
-              nonPublicBadge +
-              '<button type="button" class="pub-btn" data-bibtex="' + p.slug + '">' + bibLabel + '</button>' +
+              '<button type="button" class="pub-btn" data-bibtex="' + p.slug + '">BibTeX</button>' +
             '</div>' +
           '</div>' +
         '</article>'

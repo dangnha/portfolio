@@ -83,9 +83,6 @@
 
       indexGrid.innerHTML = filtered.map(function (post) {
         var url = 'post.html?slug=' + encodeURIComponent(post.slug);
-        var tagsHtml = (post.tags || []).map(function (t) {
-          return '<span class="pub-metric">' + t + '</span>';
-        }).join('');
         return (
           '<article class="blog-card">' +
             '<div>' +
@@ -95,7 +92,6 @@
               '</div>' +
               '<h3 class="blog-card__title"><a href="' + url + '">' + post.title + '</a></h3>' +
               '<p class="blog-card__excerpt">' + post.summary + '</p>' +
-              '<div class="pub-row__metrics" style="margin-bottom:0.8rem;">' + tagsHtml + '</div>' +
             '</div>' +
             '<div class="blog-card__footer">' +
               '<span class="blog-readtime">' + post.readTime + '</span>' +

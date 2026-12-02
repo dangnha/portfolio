@@ -645,7 +645,7 @@ img, video {
 
 .pub-row__media {
   position: relative;
-  background: #0f172a;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2158,11 +2158,12 @@ img, video {
 }
 
 .conf-teaser-card {
-  background: #0b1120;
+  background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
+  padding: 0.5rem;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .conf-teaser-card video {
@@ -2338,4 +2339,27 @@ img, video {
   .conf-topbar__research {
     display: none;
   }
+}
+
+
+/* --- Nested Research Collaboration Sub-Block inside Timeline Card --- */
+.timeline__subblock {
+  margin-top: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+}
+
+.timeline__subhead {
+  font-size: 0.86rem;
+  color: var(--primary);
+  margin-bottom: 0.22rem;
+}
+
+.timeline__subtext {
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.58;
+  margin: 0;
 }
