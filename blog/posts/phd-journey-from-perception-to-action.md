@@ -4,6 +4,7 @@ date: "2026-11-24"
 category: "PhD Journey"
 readTime: "5 min read"
 summary: "Reflecting on how seemingly distinct projects—self-supervised time-series augmentation, multi-objective optimization, and spatially grounded VLMs—converge toward generalist robotics."
+seoDescription: "How time-series augmentation, spatially grounded vision-language models, and rail optimization shaped my research in embodied AI."
 tags: ["PhD Journey", "Research Philosophy", "Embodied AI", "Representation Learning"]
 ---
 

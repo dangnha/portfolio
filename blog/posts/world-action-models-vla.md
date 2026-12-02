@@ -4,6 +4,7 @@ date: "2026-12-01"
 category: "Robotics & VLA"
 readTime: "7 min read"
 summary: "Dissecting the physical dynamics bottleneck of autoregressive token VLAs on deformable manipulation—and how joint video-action diffusion models turn predictive world modeling directly into robot control."
+seoDescription: "Why token-based vision-language-action models struggle to fold a towel, and how World Action Models predict video and robot actions together."
 tags: ["Robotics", "World Action Models", "VLA", "Embodied AI", "Reinforcement Learning"]
 ---
 

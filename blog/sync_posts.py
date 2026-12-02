@@ -1,79 +1,211 @@
-"""Sync Markdown posts in portfolio/blog/posts/*.md into posts.json & posts-data.js.
+"""Build the static blog and sitemap from Markdown.
 
-Usage:
-    python blog/sync_posts.py
+Install dependencies with python -m pip install -r blog/requirements.txt,
+then run python blog/sync_posts.py and commit the generated files.
 """
+from html import escape
 import json
-import os
+from pathlib import Path
 import re
+from urllib.parse import quote
+from xml.sax.saxutils import escape as xml_escape
 
-BLOG_DIR = os.path.dirname(os.path.abspath(__file__))
-POSTS_DIR = os.path.join(BLOG_DIR, "posts")
+import markdown
+
+
+BLOG = Path(__file__).resolve().parent
+ROOT = BLOG.parent
+SITE = "https://dangnha.github.io/portfolio/"
+AUTHOR = "Dang Nha Nguyen"
+POST_LIST_START = "<!-- generated:post-list -->"
+POST_LIST_END = "<!-- /generated:post-list -->"
+STATIC_PATHS = ("", "papers/sage-au.html", "papers/ima.html", "papers/optimization.html", "blog/")
 
 
 def parse_frontmatter(raw_text):
     meta = {}
-    body = raw_text
-    match = re.match(r"^---\s*\r?\n(.*?)\r?\n---\s*\r?\n(.*)$", raw_text, re.DOTALL)
-    if match:
-        fm_text, body = match.group(1), match.group(2)
-        for line in fm_text.splitlines():
-            if ":" not in line:
-                continue
-            k, v = line.split(":", 1)
-            k = k.strip()
-            v = v.strip()
-            if v.startswith("[") and v.endswith("]"):
-                try:
-                    meta[k] = json.loads(v)
-                except Exception:
-                    meta[k] = [x.strip().strip('"\'') for x in v[1:-1].split(",") if x.strip()]
-            else:
-                meta[k] = v.strip('"\'')
+    match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw_text, re.DOTALL)
+    if not match:
+        return meta, raw_text.strip()
+
+    frontmatter, body = match.groups()
+    for line in frontmatter.splitlines():
+        key, delimiter, value = line.partition(":")
+        if not delimiter:
+            continue
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            try:
+                meta[key.strip()] = json.loads(value)
+            except json.JSONDecodeError:
+                meta[key.strip()] = [item.strip().strip("\"'") for item in value[1:-1].split(",") if item.strip()]
+        else:
+            meta[key.strip()] = value.strip("\"'")
     return meta, body.strip()
 
 
+def load_post(path):
+    meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+    slug = path.stem
+    words = len(body.split())
+    return {
+        "slug": slug,
+        "title": meta.get("title", slug.replace("-", " ").title()),
+        "date": meta.get("date", "2026-01-01"),
+        "category": meta.get("category", "Research Notes"),
+        "readTime": meta.get("readTime") or f"{max(1, round(words / 200))} min read",
+        "summary": meta.get("summary") or f"{body[:177].rstrip()}…",
+        "tags": meta.get("tags", []),
+        "seoDescription": meta.get("seoDescription"),
+        "body": body,
+    }
+
+
+def post_filename(post):
+    return f'{quote(post["slug"])}.html'
+
+
+def write_text(path, content):
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def render_body(body):
+    math = []
+    # Protect TeX before Markdown handles backslashes and underscores.
+    pattern = re.compile(
+        r"(?P<code>^ {0,3}(" + chr(96) * 3 + r"+|~~~+)[^\n]*\n.*?^ {0,3}\2[ \t]*(?=\n|$)|(" + chr(96) + r"+)[^\n]*?\3)"
+        r"|(?P<math>(?<!\\)\$\$[\s\S]+?(?<!\\)\$\$|(?<!\\)\$[^\n$]+?(?<!\\)\$)",
+        re.MULTILINE | re.DOTALL,
+    )
+
+    def protect(match):
+        if match.group("code"):
+            return match.group(0)
+        math.append(match.group(0))
+        return f"TEXPLACEHOLDER{len(math) - 1}END"
+
+    md = markdown.Markdown(
+        extensions=["fenced_code", "tables", "toc"],
+        extension_configs={"toc": {"toc_depth": "2-3"}},
+    )
+    html = md.convert(pattern.sub(protect, body))
+    # Keep the old #sec-N links working alongside descriptive heading IDs.
+    legacy_ids = iter(range(len(re.findall(r'<h[23] id="', html))))
+    html = re.sub(r'<h[23] id="', lambda match: f'<span id="sec-{next(legacy_ids)}"></span>{match[0]}', html)
+
+    def restore(text):
+        return re.sub(r"TEXPLACEHOLDER(\d+)END", lambda match: escape(math[int(match[1])]), text)
+
+    return restore(html), restore(md.toc) if md.toc_tokens else ""
+
+
+def render_meta(post):
+    title = f'{post["title"]} — {AUTHOR}'
+    url = SITE + "blog/" + post_filename(post)
+    description = post["seoDescription"] or post["summary"]
+    structured = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "headline": post["title"],
+        "description": description,
+        "datePublished": post["date"],
+        "author": {"@type": "Person", "name": AUTHOR, "url": SITE},
+        "inLanguage": "en",
+    }
+    jsonld = json.dumps(structured, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return "\n  ".join([
+        f"<title>{escape(title)}</title>",
+        f'<meta name="description" content="{escape(description)}">',
+        f'<link rel="canonical" href="{escape(url)}">',
+        '<meta property="og:type" content="article">',
+        f'<meta property="og:url" content="{escape(url)}">',
+        f'<meta property="og:title" content="{escape(post["title"])}">',
+        f'<meta property="og:description" content="{escape(description)}">',
+        f'<meta property="article:published_time" content="{escape(post["date"])}">',
+        f'<script type="application/ld+json">{jsonld}</script>',
+    ])
+
+
+def render_article(post, template):
+    body, toc = render_body(post["body"])
+    aside = (
+        '<aside class="toc-box" aria-label="On This Page">\n'
+        '        <div class="toc-box__title">On This Page</div>\n'
+        f'        {toc}\n'
+        '      </aside>'
+    ) if toc else ""
+    fields = {
+        "HEAD": render_meta(post),
+        "TITLE": escape(post["title"]),
+        "CATEGORY": escape(post["category"]),
+        "DATE": escape(post["date"]),
+        "READ_TIME": escape(post["readTime"]),
+        "AUTHOR": escape(AUTHOR),
+        "BODY": body,
+        "TOC": aside,
+    }
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: fields[match[1]], template)
+
+
+def render_card(post, prefix):
+    url = prefix + post_filename(post)
+    title = escape(post["title"])
+    search = escape(" ".join([post["title"], post["summary"], post["category"], *post["tags"]]))
+    category = escape(post["category"])
+    date = escape(post["date"])
+    summary = escape(post["summary"])
+    read_time = escape(post["readTime"])
+    return f'''<article class="blog-card" data-category="{category}" data-search="{search}">
+  <div>
+    <div class="blog-card__meta">
+      <span class="blog-cat">{category}</span>
+      <time class="blog-date" datetime="{date}">{date}</time>
+    </div>
+    <h3 class="blog-card__title"><a href="{url}">{title}</a></h3>
+    <p class="blog-card__excerpt">{summary}</p>
+  </div>
+  <div class="blog-card__footer">
+    <span class="blog-readtime">{read_time}</span>
+    <a class="blog-readmore" href="{url}" aria-label="Read: {title}">Read Article &rarr;</a>
+  </div>
+</article>'''
+
+
+def update_post_list(path, posts, prefix):
+    source = path.read_text(encoding="utf-8")
+    before, marker, rest = source.partition(POST_LIST_START)
+    _, end, after = rest.partition(POST_LIST_END)
+    if not marker or not end:
+        raise ValueError(f"Missing post list markers in {path}")
+    indent = before.rsplit("\n", 1)[-1] + "  "
+    cards = "\n".join(render_card(post, prefix) for post in posts)
+    listing = "\n".join(indent + line for line in cards.splitlines())
+    write_text(path, before + marker + "\n" + listing + "\n" + indent[:-2] + end + after)
+
+
 def main():
-    posts = []
-    markdown_map = {}
+    posts = [load_post(path) for path in sorted((BLOG / "posts").glob("*.md"))]
+    posts.sort(key=lambda post: post["date"], reverse=True)
 
-    for fname in os.listdir(POSTS_DIR):
-        if not fname.endswith(".md"):
-            continue
-        slug = fname[:-3]
-        fpath = os.path.join(POSTS_DIR, fname)
-        with open(fpath, "r", encoding="utf-8") as f:
-            raw = f.read()
-        meta, body = parse_frontmatter(raw)
-        words = max(1, len(body.split()))
-        read_time = meta.get("readTime") or f"{max(1, round(words / 200))} min read"
+    template = (BLOG / "article.template").read_text(encoding="utf-8")
+    for post in posts:
+        write_text(BLOG / (post["slug"] + ".html"), render_article(post, template))
 
-        posts.append(
-            {
-                "slug": slug,
-                "title": meta.get("title", slug.replace("-", " ").title()),
-                "date": meta.get("date", "2026-01-01"),
-                "category": meta.get("category", "Research Notes"),
-                "readTime": read_time,
-                "summary": meta.get("summary", body[:180] + "..."),
-                "tags": meta.get("tags", []),
-            }
-        )
-        markdown_map[slug] = raw
+    update_post_list(ROOT / "index.html", posts[:3], "blog/")
+    update_post_list(BLOG / "index.html", posts, "")
 
-    posts.sort(key=lambda x: x["date"], reverse=True)
+    records = [{key: value for key, value in post.items() if key not in {"body", "seoDescription"}} for post in posts]
+    data = json.dumps(records, indent=2, ensure_ascii=False)
+    write_text(BLOG / "posts.json", data + "\n")
+    write_text(BLOG / "posts-data.js", "/* Auto-generated by blog/sync_posts.py */\nwindow.BLOG_POSTS = " + data + ";\n")
 
-    json_path = os.path.join(BLOG_DIR, "posts.json")
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(posts, f, indent=2, ensure_ascii=False)
-
-    js_path = os.path.join(BLOG_DIR, "posts-data.js")
-    with open(js_path, "w", encoding="utf-8") as f:
-        f.write("/* Auto-generated by blog/sync_posts.py */\n")
-        f.write("window.BLOG_POSTS = " + json.dumps(posts, indent=2, ensure_ascii=False) + ";\n")
-        f.write("window.BLOG_MARKDOWN = " + json.dumps(markdown_map, ensure_ascii=False) + ";\n")
-
-    print(f"Synced {len(posts)} Markdown posts -> posts.json & posts-data.js")
+    urls = [*STATIC_PATHS, *("blog/" + post_filename(post) for post in posts)]
+    entries = "\n".join(f"  <url><loc>{xml_escape(SITE + path)}</loc></url>" for path in urls)
+    write_text(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>\n')
+    print(f"Generated {len(posts)} static articles and a sitemap with {len(urls)} URLs.")
 
 
 if __name__ == "__main__":

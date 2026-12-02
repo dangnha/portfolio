@@ -183,43 +183,6 @@
     });
   });
 
-  /* --- 6. Blog Preview on Main Page --- */
-  var blogPreviewGrid = document.getElementById('blog-preview-grid');
-  function renderBlogPreview(posts) {
-    if (!blogPreviewGrid || !posts) return;
-    var featured = posts.slice(0, 3);
-    blogPreviewGrid.innerHTML = featured.map(function (post) {
-      var url = 'blog/post.html?slug=' + encodeURIComponent(post.slug);
-      return (
-        '<article class="blog-card">' +
-          '<div>' +
-            '<div class="blog-card__meta">' +
-              '<span class="blog-cat">' + post.category + '</span>' +
-              '<span class="blog-date">' + post.date + '</span>' +
-            '</div>' +
-            '<h3 class="blog-card__title"><a href="' + url + '">' + post.title + '</a></h3>' +
-            '<p class="blog-card__excerpt">' + post.summary + '</p>' +
-          '</div>' +
-          '<div class="blog-card__footer">' +
-            '<span class="blog-readtime">' + post.readTime + '</span>' +
-            '<a class="blog-readmore" href="' + url + '">Read Article &rarr;</a>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  if (blogPreviewGrid) {
-    if (window.BLOG_POSTS) {
-      renderBlogPreview(window.BLOG_POSTS);
-    } else {
-      fetch('blog/posts.json')
-        .then(function (r) { return r.json(); })
-        .then(renderBlogPreview)
-        .catch(function () {});
-    }
-  }
-
   /* --- 7. Teaching Filter Tabs --- */
   var teachingFilterBar = document.getElementById('teaching-filters');
   var teachingCards = document.querySelectorAll('#teaching-grid .teaching__card');

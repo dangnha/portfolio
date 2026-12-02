@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Prompt Wording Alone Cannot Localize Vision-Language Cross-Attention — Dang Nha Nguyen</title>
+  <meta name="description" content="Why CLIP prompts alone fail to localize cross-attention, and how spatial supervision and query separation improve grounding.">
+  <link rel="canonical" href="https://dangnha.github.io/portfolio/blog/spatially-grounded-vlms-notes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dangnha.github.io/portfolio/blog/spatially-grounded-vlms-notes.html">
+  <meta property="og:title" content="Why Prompt Wording Alone Cannot Localize Vision-Language Cross-Attention">
+  <meta property="og:description" content="Why CLIP prompts alone fail to localize cross-attention, and how spatial supervision and query separation improve grounding.">
+  <meta property="article:published_time" content="2026-11-15">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://dangnha.github.io/portfolio/blog/spatially-grounded-vlms-notes.html"},"headline":"Why Prompt Wording Alone Cannot Localize Vision-Language Cross-Attention","description":"Why CLIP prompts alone fail to localize cross-attention, and how spatial supervision and query separation improve grounding.","datePublished":"2026-11-15","author":{"@type":"Person","name":"Dang Nha Nguyen","url":"https://dangnha.github.io/portfolio/"},"inLanguage":"en"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="../index.html" class="nav__brand">
+        <span class="nav__brand-dot"></span>
+        Dang-Nha Nguyen
+      </a>
+      <ul class="nav__links" id="site-navigation">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#publications">Publications</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="index.html" class="active">Blog</a></li>
+        <li><a href="../index.html#media">Media</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="index.html" class="nav__cv-btn">&larr; All Posts</a>
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav__toggle" type="button" aria-label="Menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="blog-hero">
+    <div class="container">
+      <a href="index.html" class="project-hero__back">&larr; All Blog Articles</a>
+      <div id="post-meta" style="margin-bottom:0.75rem;">
+        <span class="blog-cat">Research Notes</span>
+        &middot; <time class="blog-date" datetime="2026-11-15">2026-11-15</time>
+        &middot; <span class="blog-readtime">6 min read</span>
+      </div>
+      <h1 id="post-title" style="font-size:clamp(1.85rem, 3.2vw, 2.6rem);max-width:820px;">Why Prompt Wording Alone Cannot Localize Vision-Language Cross-Attention</h1>
+      <p class="blog-date">By <a href="../index.html">Dang Nha Nguyen</a></p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="post-layout">
+      <article class="prose" id="post-markdown-body">
+<p>A popular paradigm in fine-grained visual recognition adapts CLIP by introducing a bank of learnable or text-initialized concept queries $\mathbf{Z} \in \mathbb{R}^{N \times d}$ that cross-attend over visual patch tokens $\mathbf{X} \in \mathbb{R}^{L \times d}$. Intuitively, if query $i$ is initialized from a rich anatomical or part description, one hopes cross-attention $\mathbf{A}_i \in \Delta^{L-1}$ will naturally attend to part $i$.</p>
+<p>In practice, without spatial supervision, <strong>it almost never does</strong>.</p>
+<span id="sec-0"></span><h2 id="1-image-level-contrastive-pretraining-lacks-patch-alignment">1. Image-Level Contrastive Pretraining Lacks Patch Alignment</h2>
+<p>CLIP's contrastive objective aligns the global <code>[CLS]</code> projection with the <code>[EOS]</code> text token. Patch tokens carry rich semantic features, yet their coordinate-to-text alignment is uncalibrated—causing part queries to spread attention diffusely across high-norm background or holistic foreground tokens.</p>
+<span id="sec-1"></span><h2 id="2-avoiding-orthogonality-collapse-in-query-diversification">2. Avoiding Orthogonality Collapse in Query Diversification</h2>
+<p>To prevent $N$ queries from collapsing onto the same dominant patches, many multi-query architectures add a squared cosine penalty:</p>
+<p>$$\mathcal{L}_{\mathrm{orth}} = \frac{1}{N(N-1)} \sum_{i \neq j} (\bar{\mathbf{z}}_i^\top \bar{\mathbf{z}}_j)^2$$</p>
+<p>While $\mathcal{L}_{\mathrm{orth}}$ separates queries, it pushes <em>every</em> pair toward $90^\circ$ orthogonality ($\bar{\mathbf{z}}_i^\top \bar{\mathbf{z}}_j \to 0$), destroying meaningful semantic proximity between co-occurring concepts!</p>
+<p>Replacing point-orthogonality with a <strong>relative double-margin band</strong> anchored to frozen text similarity $S^{(0)}_{ij}$:</p>
+<p>$$\mathcal{L}_{\mathrm{sep}} = \frac{1}{N(N-1)} \sum_{i \neq j} \Big[ \mathrm{ReLU}(S_{ij} - (S^{(0)}_{ij} - \epsilon))^2 + \mathrm{ReLU}((S^{(0)}_{ij} - c\epsilon) - S_{ij})^2 \Big]$$</p>
+<p>prevents query collapse <em>while preserving the relational geometry</em> of the pretrained language space.</p>
+<pre><code class="language-python"># Clean PyTorch snippet: Relative Double-Margin Query Separation
+def double_margin_separation_loss(z_proj, s0_frozen, eps=0.20, floor_mult=3.0):
+    z_norm = torch.nn.functional.normalize(z_proj, dim=-1)
+    s_cur = z_norm @ z_norm.T
+    ceiling = s0_frozen - eps
+    floor = s0_frozen - floor_mult * eps
+
+    mask = ~torch.eye(s_cur.size(0), dtype=torch.bool, device=s_cur.device)
+    upper_pen = torch.relu(s_cur[mask] - ceiling[mask]).pow(2)
+    lower_pen = torch.relu(floor[mask] - s_cur[mask]).pow(2)
+    return (upper_pen + lower_pen).mean()
+</code></pre>
+<p>This simple geometric constraint turns out to be a general-purpose tool whenever adapting pretrained language embeddings into localized visual queries.</p>
+      </article>
+      <aside class="toc-box" aria-label="On This Page">
+        <div class="toc-box__title">On This Page</div>
+        <div class="toc">
+<ul>
+<li><a href="#1-image-level-contrastive-pretraining-lacks-patch-alignment">1. Image-Level Contrastive Pretraining Lacks Patch Alignment</a></li>
+<li><a href="#2-avoiding-orthogonality-collapse-in-query-diversification">2. Avoiding Orthogonality Collapse in Query Diversification</a></li>
+</ul>
+</div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="footer__inner">
+        <p>&copy; 2026 Dang Nha Nguyen</p>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">&larr; Blog Index</a>
+          <a href="../index.html" class="footer__link">Main Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.getElementById('post-markdown-body'),{delimiters:[{left:'$',right:'$',display:true},{left:'
+  <script src="../main.js"></script>
+</body>
+</html>
+,right:'
+  <script src="../main.js"></script>
+  <script src="blog.js"></script>
+</body>
+</html>
+,display:false}]});"></script>
+  <script src="../main.js"></script>
+  <script src="blog.js"></script>
+</body>
+</html>

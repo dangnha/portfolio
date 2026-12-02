@@ -1012,6 +1012,10 @@ img, video {
 /* ==========================================================================
    4. Research & PhD Journey Blog (Main Page Preview + /blog/ Hub)
    ========================================================================== */
+#blog-index-grid > [hidden] {
+  display: none;
+}
+
 .blog-preview-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

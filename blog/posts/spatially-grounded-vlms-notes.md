@@ -4,6 +4,7 @@ date: "2026-11-15"
 category: "Research Notes"
 readTime: "6 min read"
 summary: "Technical notes on region-level alignment in CLIP ViTs, orthogonality collapse in query separation losses, and lightweight spatial supervision."
+seoDescription: "Why CLIP prompts alone fail to localize cross-attention, and how spatial supervision and query separation improve grounding."
 tags: ["Vision-Language Models", "CLIP", "Spatial Grounding", "Representation Learning"]
 ---
 
