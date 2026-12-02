@@ -1,0 +1,9 @@
+# Private & temporary files
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+# Never commit confidential / raw paper manuscripts
+*paper_6102*.pdf
+*SAGE-AU*.pdf
+*elsarticle*.pdf

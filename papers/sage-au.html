@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAGE-AU: Spatially Anchored Grounding for Action Units in FER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Minimal CVPR/Nerfies-Style Top Research Bar -->
+  <header class="conf-topbar">
+    <div class="conf-topbar__inner">
+      <a href="../index.html#publications" class="conf-topbar__home">&larr; Dang-Nha Nguyen</a>
+      <div class="conf-topbar__research">
+        <a href="sage-au.html" class="conf-research-pill active">SAGE-AU (ESWA Q1)</a>
+        <a href="ima.html" class="conf-research-pill">IMA (AAAI'25)</a>
+        <a href="optimization.html" class="conf-research-pill">Rail Hub Opt (JIEM Q2)</a>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Conference Project Hero -->
+  <section class="conf-hero">
+    <div class="conf-venue-banner">
+      <span class="badge badge--under-review">Under Review</span>
+      <span>Expert Systems with Applications (ESWA &middot; Elsevier Q1)</span>
+    </div>
+
+    <h1 class="conf-title">SAGE-AU: Spatially Anchored Grounding for Action Units in Facial Expression Recognition</h1>
+
+    <p class="conf-authors">
+      <a href="https://orcid.org/0009-0002-1952-5176" target="_blank" rel="noopener">Duong Huu Anh Ta</a><sup>1,*</sup>,&nbsp;
+      <a href="../index.html"><strong>Dang Nha Nguyen</strong></a><sup>2,*</sup>,&nbsp;
+      <a href="https://orcid.org/0000-0003-1818-9203" target="_blank" rel="noopener">Ba Hung Ngo</a><sup>3</sup>,&nbsp;
+      Tae Jong Choi<sup>3,&dagger;</sup>
+    </p>
+    <p class="conf-affils">
+      <sup>1</sup>FPT University, Vietnam &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <sup>2</sup>AI VIETNAM Lab, Vietnam &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <sup>3</sup>Graduate School of Data Science, Chonnam National University, Korea<br>
+      <span style="font-size:0.83rem;"><sup>*</sup>Equal Contribution (Co-First Authors) &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding Author (ctj17@jnu.ac.kr)</span>
+    </p>
+
+    <div class="conf-links">
+      <a href="#teaser" class="conf-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Algorithmic Video
+      </a>
+      <a href="#method" class="conf-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        Architecture
+      </a>
+      <a href="#results" class="conf-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        Benchmarks
+      </a>
+      <a href="#qualitative" class="conf-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        AU Visualizations
+      </a>
+      <a href="#citation" class="conf-pill-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Citation (Update Later)
+      </a>
+    </div>
+  </section>
+
+  <!-- Hero Algorithmic Video Teaser (Above Abstract, CVPR/Nerfies Standard) -->
+  <section class="conf-teaser-wrap" id="teaser">
+    <div class="conf-teaser-card">
+      <video src="../statics/media/sage_au_teaser.mp4" poster="../statics/media/sage_au_teaser_poster.png" autoplay loop muted playsinline controls></video>
+    </div>
+    <p class="conf-teaser-caption">
+      <strong>SAGE-AU</strong> transforms unanchored CLIP Action Unit queries (region mass $0.098$) into anatomically grounded per-AU spatial response maps (region mass $0.663$) via <em>double-margin query separation</em> and <em>training-only pseudo-targets</em>—predicting emotions and named AU maps in a <strong>single detector-free forward pass (+3.15M params)</strong>.
+    </p>
+  </section>
+
+  <!-- Centered Tinted Abstract Band -->
+  <section class="conf-abstract-band" id="abstract">
+    <div class="conf-abstract-inner">
+      <h2 class="conf-sec-heading">Abstract</h2>
+      <div class="conf-abstract-text">
+        <p>
+          Unconstrained facial expression recognition (FER) underpins affective interfaces in healthcare, education, and human–computer interaction, where linking predictions to localized Facial Action Units (AUs) improves resilience to facial variations and provides inspectable anatomical evidence. Existing localized FER methods either require test-time landmark detectors, merge active AUs into one unnamed map, or query CLIP with AU descriptions without supervising where each query attends. However, because image–caption pretraining lacks region-level alignment, AU-description queries alone yield diffuse attention, whereas explicit spatial supervision localizes target regions largely independently of prompt wording.
+        </p>
+        <p>
+          We propose <strong>SAGE-AU</strong> (Spatially Anchored Grounding for Action Units), which formulates FER as spatially supervised representation learning with AU-indexed queries. FACS descriptions initialize queries separated within a per-pair double-margin band that preserves initial text-embedding similarity geometry, while offline dual-gated, confidence-weighted anatomical pseudo-targets align each pre-dropout attention map without manual AU labels. Trained via two-phase warm-up and residual AU–global fusion, SAGE-AU discards all target-construction modules at inference and adds only 3.15M parameters. Across RAF-DB, AffectNet, and ExpW, SAGE-AU raises target-region attention mass from $0.098$ to $0.663$ on RAF-DB, reaches <strong>93.22% / 94.62%</strong> on RAF-DB (ViT-B/16 / ViT-L/14) and <strong>75.00%</strong> on ExpW, and ranks first across facial occlusion and large head-pose benchmarks.
+        </p>
+      </div>
+
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <span class="contrib-card__num">Key Finding 01</span>
+          <h3>Supervision Over Prompting</h3>
+          <p>Per-AU spatial supervision—not prompt wording—governs CLIP patch localization ($0.098 \to 0.663$ region mass), while language assigns FACS identities.</p>
+        </div>
+        <div class="contrib-card">
+          <span class="contrib-card__num">Key Contribution 02</span>
+          <h3>Double-Margin Separation</h3>
+          <p>Pair-specific similarity bands $[S^{(0)}_{ij}-c\epsilon, S^{(0)}_{ij}-\epsilon]$ diversify AU queries without collapsing co-occurring FACS geometry ($0.88 \to 0.45$).</p>
+        </div>
+        <div class="contrib-card">
+          <span class="contrib-card__num">Key Contribution 03</span>
+          <h3>Detector-Free Inference</h3>
+          <p>All landmark &amp; Py-Feat pseudo-target modules are discarded after training; inference runs in one ViT pass (+3.15M params, 35.53 GFLOPs).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motivation & Full Pipeline Architecture -->
+  <section class="conf-section" id="method">
+    <h2 class="conf-sec-heading conf-sec-heading--left">Motivation &amp; Architecture</h2>
+
+    <figure class="figure-card">
+      <img src="../statics/papers/sage-au/fig1_motivation.png" alt="SAGE-AU Motivation">
+      <figcaption>
+        <strong>Figure 1 — Role Separation Between Language and Spatial Supervision:</strong> (a) Language-only CLIP AU queries scatter attention across non-expressive patches, while expression union priors merge active AUs into one unnamed map. (b) SAGE-AU uses FACS descriptions constrained by $\mathcal{L}_{\mathrm{sep}}$ for relational query identity and confidence-weighted pseudo-targets ($\mathcal{L}_{\mathrm{align}}$) for anatomical location. (c) Single-pass detector-free inference. <em>(Click any figure to zoom.)</em>
+      </figcaption>
+    </figure>
+
+    <figure class="figure-card">
+      <img src="../statics/papers/sage-au/fig2_pipeline.png" alt="SAGE-AU Pipeline">
+      <figcaption>
+        <strong>Figure 2 — Full SAGE-AU Training &amp; Inference Architecture:</strong> Frozen CLIP text embeddings $\mathbf{Z}^{(0)}$ pass through relational separation projection to form AU queries $\mathbf{Z}$, which cross-attend over ViT patch tokens $\mathbf{X}$ to yield pre-dropout spatial maps $\mathbf{A}$ (supervised during training by dual-gated pseudo-targets $\widetilde{\mathbf{g}}$) and post-dropout features $\mathbf{H}$ fused residually with global $\mathbf{v}_g$.
+      </figcaption>
+    </figure>
+
+    <div class="compare-cards" style="margin-top:1.5rem;">
+      <div>
+        <figure class="figure-card" style="margin-top:0;">
+          <img src="../statics/papers/sage-au/fig_separation_band.png" alt="Double-margin relational query separation">
+          <figcaption><strong>Figure 3 — Pairwise Relational Band:</strong> Prevents squared-cosine orthogonality collapse ($S_{ij} \to 0$) by maintaining each pair's relative FACS ordering.</figcaption>
+        </figure>
+        <div class="math-card">
+          $$\overline{S}_{ij} = S^{(0)}_{ij} - \epsilon, \quad \underline{S}_{ij} = S^{(0)}_{ij} - c\epsilon$$
+          $$\mathcal{L}_{\mathrm{sep}} = \frac{1}{N(N-1)}\sum_{i\neq j}\!\Big[\mathrm{ReLU}(S_{ij}-\overline{S}_{ij})^2 + \mathrm{ReLU}(\underline{S}_{ij}-S_{ij})^2\Big]$$
+        </div>
+      </div>
+
+      <div>
+        <figure class="figure-card" style="margin-top:0;">
+          <img src="../statics/papers/sage-au/fig_pseudo_targets.png" alt="Dual-gated pseudo targets">
+          <figcaption><strong>Figure 4 — Dual-Gated Pseudo-Targets:</strong> Offline Py-Feat confidences $q_{b,i}$ &amp; emotion–AU codebook $\mathcal{C}(y_b)$ gate anatomical KL supervision without manual AU labels.</figcaption>
+        </figure>
+        <div class="math-card">
+          $$m_{b,i} = \mathbb{I}\!\big[i \in \mathcal{C}(y_b) \;\wedge\; q_{b,i} > \theta\big]$$
+          $$\mathcal{L}_{\mathrm{align}} = \frac{1}{\sum m_{b,i} q_{b,i}} \sum_{b,i} m_{b,i}\, q_{b,i}\, \mathrm{KL}\!\left(\widetilde{\mathbf{g}}_{b,i} \,\|\, \mathbf{A}_{b,i}\right)$$
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quantitative Benchmarks -->
+  <section class="conf-section" id="results">
+    <h2 class="conf-sec-heading conf-sec-heading--left">Quantitative Evaluation</h2>
+    <div class="interactive-panel">
+      <div class="hub-selector" id="sage-bench-tabs">
+        <button type="button" class="hub-btn active" data-tab="sota">RAF-DB &amp; AffectNet SOTA</button>
+        <button type="button" class="hub-btn" data-tab="robust">Occlusion &amp; Pose (&ge;30&deg;, &ge;45&deg;)</button>
+        <button type="button" class="hub-btn" data-tab="expw">ExpW &amp; Efficiency (+3.15M)</button>
+      </div>
+      <div id="sage-bench-content"></div>
+    </div>
+  </section>
+
+  <!-- Qualitative Visualizations -->
+  <section class="conf-section" id="qualitative">
+    <h2 class="conf-sec-heading conf-sec-heading--left">Qualitative Per-AU Grounding &amp; EigenCAM</h2>
+    <div class="compare-cards">
+      <figure class="figure-card" style="margin:0;">
+        <img src="../statics/papers/sage-au/au_attention_affectnet.png" alt="Per-AU spatial attention maps">
+        <figcaption>
+          <strong>Figure 5 — Per-AU Grounding on AffectNet-7:</strong> Left to right: unconstrained input face, training-only anatomical pseudo-target, and single-pass test-time response localizing active FACS muscles across 6 emotions.
+        </figcaption>
+      </figure>
+      <figure class="figure-card" style="margin:0;">
+        <img src="../statics/papers/sage-au/eigencam_comparison.png" alt="EigenCAM CEPrompt vs SAGE-AU">
+        <figcaption>
+          <strong>Figure 6 — Global Encoder Focus (EigenCAM):</strong> Compared with CEPrompt (middle row, diffuse background responses), joint Phase II refinement under SAGE-AU (bottom row) concentrates ViT-B/16 activations onto expressive facial parts.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BibTeX / Citation -->
+  <section class="conf-section" id="citation" style="padding-bottom:4rem;">
+    <h2 class="conf-sec-heading conf-sec-heading--left">BibTeX &amp; Code Availability</h2>
+    <p style="font-size:0.94rem;color:var(--text-muted);margin-bottom:1rem;">
+      This manuscript is currently <strong>under peer review at Expert Systems with Applications (ESWA, Q1)</strong>. Official DOI, citation metadata, and public code/checkpoints will be updated here upon acceptance.
+    </p>
+    <div class="bibtex-box">
+      <button class="copy-btn" type="button" data-copy-target="sage-bib">Copy</button>
+      <pre id="sage-bib" style="margin:0;">% Citation to be updated upon publication
+@unpublished{ta2026sageau,
+  title  = {SAGE-AU: Spatially Anchored Grounding for Action Units in Facial Expression Recognition},
+  author = {Ta, Duong Huu Anh and Nguyen, Dang Nha and Ngo, Ba Hung and Choi, Tae Jong},
+  note   = {Under review at Expert Systems with Applications (ESWA)},
+  year   = {2026}
+}</pre>
+    </div>
+  </section>
+
+  <footer class="footer" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="footer__inner">
+        <p>&copy; 2026 Dang Nha Nguyen &middot; Project page layout inspired by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> &amp; Academic Project Page Template.</p>
+        <div class="footer__links">
+          <a href="../index.html#publications" class="footer__link">&larr; Back to Portfolio</a>
+          <a href="ima.html" class="footer__link">Next: IMA (AAAI'25) &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../main.js"></script>
+  <script>
+    (function () {
+      var tables = {
+        sota:
+          '<div class="data-table-wrap" style="margin:0;">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>Backbone Family</th><th>Method</th><th>Test-Time Detector</th><th>Named AU Maps</th><th>RAF-DB (%)</th><th>AffectNet-7 (%)</th><th>AffectNet-8 (%)</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>CNN–ViT Hybrid</td><td>POSTER++ (PR\'25)</td><td>Landmarks Required</td><td>No</td><td>92.21</td><td>67.49</td><td><strong>63.77</strong></td></tr>' +
+              '<tr><td>AU-Prior CNN</td><td>AUNet (KBS\'26)</td><td>None</td><td>Unnamed Latent</td><td>91.75</td><td>67.51</td><td>&mdash;</td></tr>' +
+              '<tr><td>CLIP ViT-B/16</td><td>CEPrompt (TCSVT\'24)</td><td>None</td><td>No</td><td>92.43</td><td>67.29</td><td>62.74</td></tr>' +
+              '<tr><td>CLIP ViT-B/16</td><td>ICoCO (TAC\'26)</td><td>None</td><td>No</td><td>92.57</td><td>67.66</td><td>62.98</td></tr>' +
+              '<tr class="highlight-row"><td>CLIP ViT-B/16</td><td>SAGE-AU (Ours)</td><td>None (Single-Pass)</td><td>Yes (17/18 AUs)</td><td>93.22</td><td>67.74</td><td>63.35</td></tr>' +
+              '<tr><td>CLIP ViT-L/14</td><td>MPA-FER (ICCV\'25)</td><td>None</td><td>No</td><td>93.74</td><td><strong>68.89</strong></td><td>63.74</td></tr>' +
+              '<tr class="highlight-row"><td>CLIP ViT-L/14</td><td>SAGE-AU (Ours)</td><td>None (Single-Pass)</td><td>Yes (17/18 AUs)</td><td><strong>94.62</strong></td><td>68.26</td><td><strong>64.88</strong></td></tr>' +
+            '</tbody></table></div>',
+        robust:
+          '<div class="data-table-wrap" style="margin:0;">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>Method (ViT-B/16)</th><th>RAF-DB Occ.</th><th>RAF-DB &ge;30&deg;</th><th>RAF-DB &ge;45&deg;</th><th>AffectNet-7 Occ.</th><th>AffectNet-7 &ge;30&deg;</th><th>AffectNet-7 &ge;45&deg;</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>RAN (TIP\'20)</td><td>82.72</td><td>86.74</td><td>85.20</td><td>58.50</td><td>53.90</td><td>53.19</td></tr>' +
+              '<tr><td>FG-AGR (TCSVT\'24)</td><td>88.15</td><td>91.02</td><td>90.50</td><td>64.24</td><td>61.26</td><td>61.15</td></tr>' +
+              '<tr><td>CEPrompt (TCSVT\'24)</td><td>90.13</td><td>91.70</td><td>91.35</td><td>66.83</td><td>64.28</td><td>63.44</td></tr>' +
+              '<tr><td>EA-CLIP (AIR\'26)</td><td>90.15</td><td>91.78</td><td>91.22</td><td>66.89</td><td>64.05</td><td>63.33</td></tr>' +
+              '<tr class="highlight-row"><td>SAGE-AU (Ours)</td><td><strong>91.16</strong></td><td><strong>92.78</strong></td><td><strong>92.11</strong></td><td><strong>67.06</strong></td><td><strong>64.95</strong></td><td><strong>64.12</strong></td></tr>' +
+            '</tbody></table></div>',
+        expw:
+          '<div class="data-table-wrap" style="margin:0;">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>Method</th><th>Backbone</th><th>Visual GFLOPs</th><th>Added AU Params</th><th>ExpW (%)</th><th>3-Seed Stability</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>APViT (TAC\'23)</td><td>IR50 + ViT-S</td><td>12.67 G</td><td>&mdash;</td><td>73.48</td><td>&mdash;</td></tr>' +
+              '<tr><td>CEPrompt (TCSVT\'24)</td><td>CLIP ViT-B/16</td><td>36.11 G</td><td>&mdash;</td><td>74.37</td><td>&mdash;</td></tr>' +
+              '<tr><td>ExpLLM (TMM\'25)</td><td>ViT-B/16 + LLM</td><td>Multi-B</td><td>Autoregressive</td><td>68.13</td><td>&mdash;</td></tr>' +
+              '<tr class="highlight-row"><td>SAGE-AU (Ours)</td><td>CLIP ViT-B/16</td><td><strong>35.53 G</strong></td><td><strong>+3.15 M</strong></td><td><strong>75.00</strong></td><td>74.94 &plusmn; 0.07%</td></tr>' +
+            '</tbody></table></div>'
+      };
+
+      var box = document.getElementById('sage-bench-content');
+      var bar = document.getElementById('sage-bench-tabs');
+      if (box) box.innerHTML = tables.sota;
+      if (bar) {
+        bar.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-tab]');
+          if (!btn) return;
+          bar.querySelectorAll('.hub-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          box.innerHTML = tables[btn.getAttribute('data-tab')] || tables.sota;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

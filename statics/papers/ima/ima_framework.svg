@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="500" rx="12" fill="#ffffff"/>
+
+  <!-- ZONE 1: Stage 1 SSR -->
+  <rect x="20" y="20" width="385" height="460" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="50" font-size="15" font-weight="700" fill="#1e293b">Stage 1: Self-Supervised Reconstruction (SSR)</text>
+  <text x="38" y="70" font-size="12" fill="#64748b">Pre-training structure-aware imputation without labels</text>
+
+  <!-- Input Series XA, XB -->
+  <rect x="38" y="96" width="145" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="50" y="116" font-size="12" font-weight="600" fill="#1e293b">Input Windows X_A, X_B</text>
+  <text x="50" y="132" font-size="11" fill="#64748b" font-style="italic">Length L × Channels d</text>
+  <path d="M 50 165 Q 68 140, 86 165 T 122 162 T 158 158 T 172 168" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M 50 180 Q 70 192, 90 172 T 128 182 T 168 170" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 2"/>
+
+  <!-- Arrow to Masking -->
+  <line x1="183" y1="148" x2="215" y2="148" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Random Masking -->
+  <rect x="220" y="96" width="165" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="232" y="116" font-size="12" font-weight="600" fill="#1e293b">Temporal Masking M</text>
+  <text x="232" y="132" font-size="11" fill="#64748b">Masked indices Ω hidden</text>
+  <rect x="266" y="142" width="24" height="46" fill="#e2e8f0" rx="3"/>
+  <rect x="322" y="142" width="26" height="46" fill="#e2e8f0" rx="3"/>
+  <path d="M 234 166 Q 250 144, 266 164 M 290 160 Q 306 176, 322 158 M 348 164 Q 360 150, 372 166" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- Arrow down to SSL Imputation -->
+  <line x1="302" y1="200" x2="302" y2="238" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- SSL Imputation Module -->
+  <rect x="58" y="244" width="327" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="221" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">SSL Imputation Encoder–Decoder</text>
+  <text x="221" y="293" text-anchor="middle" font-size="12" fill="#78350f">Captures local periodicity &amp; cross-variate dependencies</text>
+  <text x="221" y="313" text-anchor="middle" font-size="11" fill="#92400e" font-style="italic">Reconstructs X̂_A, X̂_B on masked segments Ω</text>
+
+  <!-- Loss Pill & Reconstructed Output -->
+  <line x1="150" y1="328" x2="150" y2="366" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+  <rect x="44" y="372" width="212" height="56" rx="28" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="150" y="396" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">ℒ_recon (MSE on Ω)</text>
+  <text x="150" y="414" text-anchor="middle" font-size="11" fill="#991b1b">(1/|Ω|) Σ (X_t,j − X̂_t,j)²</text>
+
+  <rect x="272" y="366" width="113" height="68" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="328" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Imputed X̂_A, X̂_B</text>
+  <path d="M 284 414 Q 302 394, 320 414 T 356 410 T 374 416" fill="none" stroke="#d97706" stroke-width="2.2"/>
+
+  <!-- ZONE 2: Stage 2 IMA -->
+  <rect x="425" y="20" width="365" height="460" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="443" y="50" font-size="15" font-weight="700" fill="#92400e">Stage 2: Imputation-Based Mixup (IMA)</text>
+  <text x="443" y="70" font-size="12" fill="#a16207">Controlled manifold blending in temporal space</text>
+
+  <!-- Arrow Zone 1 -> Zone 2 -->
+  <path d="M 385 400 L 412 400 L 412 195 L 448 195" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Beta Sampling Badge -->
+  <rect x="520" y="96" width="175" height="48" rx="24" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="607" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">λ ~ Beta(α, α)</text>
+  <text x="607" y="134" text-anchor="middle" font-size="11" fill="#78350f">Mixing coefficient λ ∈ [0, 1]</text>
+  <line x1="607" y1="144" x2="607" y2="168" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Feature Mixup Box -->
+  <rect x="454" y="174" width="306" height="86" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="607" y="200" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Imputed Sequence Interpolation</text>
+  <text x="607" y="223" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">X̃_mix = λ X̂_A + (1 − λ) X̂_B</text>
+  <text x="607" y="245" text-anchor="middle" font-size="11" fill="#64748b">Preserves temporal autocorrelation &amp; smooth transitions</text>
+
+  <!-- Target Horizon Mixup Box -->
+  <rect x="454" y="282" width="306" height="78" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="607" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Synchronized Horizon Mixup</text>
+  <text x="607" y="330" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Y_mix = λ Y_A + (1 − λ) Y_B</text>
+  <text x="607" y="348" text-anchor="middle" font-size="11" fill="#64748b">Future prediction window H ∈ {96, 192, 336, 720}</text>
+
+  <!-- Key Advantage Note -->
+  <rect x="454" y="382" width="306" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="607" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Why Impute Before Mixup?</text>
+  <text x="607" y="424" text-anchor="middle" font-size="11" fill="#78350f">SSR denoises &amp; diversifies local motifs first, preventing</text>
+  <text x="607" y="440" text-anchor="middle" font-size="11" fill="#78350f">naive Mixup from canceling out periodic peaks.</text>
+
+  <!-- ZONE 3: Downstream Forecasting -->
+  <rect x="810" y="20" width="370" height="460" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="828" y="50" font-size="15" font-weight="700" fill="#1e293b">Downstream Long-Term Forecasting</text>
+  <text x="828" y="70" font-size="12" fill="#64748b">Plug-and-play across diverse LSTF backbones</text>
+
+  <!-- Arrows Zone 2 -> Zone 3 -->
+  <line x1="760" y1="217" x2="832" y2="217" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="760" y1="321" x2="832" y2="255" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Model-Agnostic Forecasters -->
+  <rect x="838" y="106" width="314" height="196" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="995" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Model-Agnostic Forecaster</text>
+
+  <rect x="858" y="148" width="274" height="38" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="995" y="172" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">DLinear  (MLP Decomposition)</text>
+
+  <rect x="858" y="196" width="274" height="38" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="995" y="220" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">TimesNet  (2D Temporal Variation CNN)</text>
+
+  <rect x="858" y="244" width="274" height="38" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="995" y="268" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">iTransformer  (Inverted Variate Attention)</text>
+
+  <!-- Arrow down to Forecast Output -->
+  <line x1="995" y1="302" x2="995" y2="340" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Output Card -->
+  <rect x="838" y="346" width="314" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="995" y="372" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Generalized Multi-Horizon Prediction Ŷ</text>
+  <text x="995" y="394" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">✓ Improves 22 / 24 Benchmark Configurations</text>
+  <text x="995" y="414" text-anchor="middle" font-size="11" fill="#065f46">Outperforms 8 augmentation baselines on</text>
+  <text x="995" y="432" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">ETTh1 · ETTh2 · ETTm1 · ETTm2 · Illness · Exchange</text>
+</svg>

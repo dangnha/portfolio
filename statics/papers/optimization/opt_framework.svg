@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="ao-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" rx="12" fill="#ffffff"/>
+
+  <!-- ZONE 1: Thai Rail Network -->
+  <rect x="20" y="20" width="365" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="48" font-size="15" font-weight="700" fill="#1e293b">1. Thailand Northern Rail Network</text>
+  <text x="38" y="68" font-size="12" fill="#64748b">Bangkok – Chiang Mai Corridor (n = 54 stations, p = 2..10)</text>
+
+  <!-- Stylized Network Box -->
+  <rect x="38" y="86" width="329" height="246" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="202" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Chiang Mai (North)</text>
+  <text x="202" y="320" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Bangkok (South Origin)</text>
+
+  <!-- Spoke lines -->
+  <line x1="92" y1="132" x2="175" y2="152" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="295" y1="128" x2="175" y2="152" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="84" y1="215" x2="235" y2="215" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="316" y1="205" x2="235" y2="215" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="95" y1="285" x2="168" y2="278" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="298" y1="288" x2="168" y2="278" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+  <!-- Inter-hub trunk links -->
+  <line x1="175" y1="152" x2="235" y2="215" stroke="#d97706" stroke-width="4"/>
+  <line x1="235" y1="215" x2="168" y2="278" stroke="#d97706" stroke-width="4"/>
+
+  <!-- Spoke nodes -->
+  <circle cx="92" cy="132" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="295" cy="128" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="84" cy="215" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="316" cy="205" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="95" cy="285" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="298" cy="288" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Hub nodes -->
+  <circle cx="175" cy="152" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <text x="175" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">H3</text>
+  <circle cx="235" cy="215" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <text x="235" y="219" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">H2</text>
+  <circle cx="168" cy="278" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <text x="168" y="282" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">H1</text>
+
+  <text x="255" y="182" font-size="10.5" font-weight="600" fill="#b45309">Trunk discount α, β</text>
+  <text x="64" y="254" font-size="10.5" fill="#475569">Hub delay S_k + Cap H_k</text>
+
+  <!-- Bi-Objective Formulation Pills -->
+  <rect x="38" y="346" width="329" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="52" y="368" font-size="12" font-weight="700" fill="#991b1b">Min Z₁ (Total Cost):</text>
+  <text x="52" y="386" font-size="11.5" fill="#7f1d1d">Σ W_ij (C_ik + α C_km + C_mj) X_ij^km + Σ F_k X_k</text>
+  <text x="52" y="402" font-size="10.5" fill="#991b1b">Collection + discounted trunk + distribution + fixed cost</text>
+
+  <rect x="38" y="420" width="329" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="52" y="442" font-size="12" font-weight="700" fill="#1e40af">Min Z₂ (Max Travel Time):</text>
+  <text x="52" y="460" font-size="11.5" fill="#1e3a8a">max_{i,j,k,m} (T_ik + β T_km + T_mj + S_k + S_m) X_ij^km</text>
+  <text x="52" y="476" font-size="10.5" fill="#1d4ed8">Non-linear bottleneck time + hub transfer delays</text>
+
+  <!-- ZONE 2: Dual Metaheuristics -->
+  <rect x="405" y="20" width="405" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="423" y="48" font-size="15" font-weight="700" fill="#1e293b">2. Bi-Objective Metaheuristic Engines</text>
+  <text x="423" y="68" font-size="12" fill="#64748b">Solving NP-hard O(N⁴) capacitated hub allocation</text>
+
+  <line x1="385" y1="260" x2="418" y2="260" stroke="#475569" stroke-width="1.8" marker-end="url(#ao)"/>
+
+  <!-- MOTS Card -->
+  <rect x="423" y="88" width="369" height="190" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="440" y="114" font-size="13.5" font-weight="700" fill="#92400e">MOTS — Multi-Objective Tabu Search</text>
+  <rect x="440" y="128" width="160" height="42" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="520" y="147" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Weight-Ranked Init</text>
+  <text x="520" y="162" text-anchor="middle" font-size="10" fill="#64748b">Top-p flow stations + nearest hub</text>
+
+  <line x1="600" y1="149" x2="618" y2="149" stroke="#b45309" stroke-width="1.5" marker-end="url(#ao-gold)"/>
+
+  <rect x="622" y="128" width="154" height="42" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="699" y="147" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">2(n − p) Neighborhood</text>
+  <text x="699" y="162" text-anchor="middle" font-size="10" fill="#64748b">Hub-swap local intensification</text>
+
+  <rect x="440" y="184" width="336" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="608" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Pareto Dominance Filter + Tabu Tenure List (L = 15)</text>
+  <text x="608" y="218" text-anchor="middle" font-size="10.5" fill="#78350f">Escapes local optima · Excels at minimizing Max Travel Time Z₂</text>
+  <text x="440" y="256" font-size="11" fill="#92400e" font-weight="600">Mean Z₂: 409.42 min  |  Fast runtime for small–medium p</text>
+
+  <!-- NSGA-II Card -->
+  <rect x="423" y="296" width="369" height="188" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="440" y="322" font-size="13.5" font-weight="700" fill="#1e3a8a">NSGA-II — Elitist Evolutionary Search</text>
+  <rect x="440" y="336" width="160" height="42" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="520" y="355" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Hybrid Pop (N = 200)</text>
+  <text x="520" y="370" text-anchor="middle" font-size="10" fill="#64748b">Elite + feasible random hubs</text>
+
+  <line x1="600" y1="357" x2="618" y2="357" stroke="#475569" stroke-width="1.5" marker-end="url(#ao)"/>
+
+  <rect x="622" y="336" width="154" height="42" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="699" y="355" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Crossover 0.9 / Mut 0.3</text>
+  <text x="699" y="370" text-anchor="middle" font-size="10" fill="#64748b">Offspring pool fusion (200+100)</text>
+
+  <rect x="440" y="392" width="336" height="42" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="608" y="411" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Fast Non-Dominated Sorting + Crowding Distance</text>
+  <text x="608" y="426" text-anchor="middle" font-size="10.5" fill="#1e40af">Preserves boundary extremes &amp; broader Pareto spread</text>
+  <text x="440" y="464" font-size="11" fill="#1e3a8a" font-weight="600">Mean Z₁: 15.25M Baht  |  Ultra-stable runtime (SD = 4.67s)</text>
+
+  <!-- ZONE 3: Pareto Trade-Off -->
+  <rect x="830" y="20" width="350" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="848" y="48" font-size="15" font-weight="700" fill="#1e293b">3. Pareto Decision Frontier</text>
+  <text x="848" y="68" font-size="12" fill="#64748b">Cost vs. Service trade-off for planners</text>
+
+  <line x1="792" y1="260" x2="842" y2="260" stroke="#475569" stroke-width="1.8" marker-end="url(#ao)"/>
+
+  <!-- Plot Box -->
+  <rect x="848" y="88" width="314" height="256" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Axes -->
+  <line x1="888" y1="306" x2="1142" y2="306" stroke="#334155" stroke-width="1.6"/>
+  <line x1="888" y1="306" x2="888" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <text x="1015" y="330" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Max Travel Time Z₂ (min) →</text>
+  <text x="865" y="210" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90 865 210)">Total Cost Z₁ (Baht) →</text>
+
+  <!-- Pareto Curves -->
+  <path d="M 906 130 Q 935 225, 1005 262 T 1124 290" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <path d="M 920 148 Q 950 238, 1020 272 T 1132 294" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <!-- Pareto Points -->
+  <circle cx="906" cy="130" r="5.5" fill="#d97706"/>
+  <circle cx="942" cy="196" r="5.5" fill="#d97706"/>
+  <circle cx="998" cy="256" r="6.5" fill="#10b981" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="1068" cy="280" r="5.5" fill="#2563eb"/>
+  <circle cx="1132" cy="294" r="5.5" fill="#2563eb"/>
+
+  <text x="920" y="132" font-size="10.5" font-weight="600" fill="#b45309">Fastest Service</text>
+  <text x="1008" y="246" font-size="10.5" font-weight="700" fill="#065f46">Knee / Balanced</text>
+  <text x="1050" y="270" font-size="10.5" font-weight="600" fill="#1d4ed8">Lowest Cost</text>
+
+  <!-- Managerial Insights Card -->
+  <rect x="848" y="362" width="314" height="122" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1005" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Statistical &amp; Policy Findings</text>
+  <text x="862" y="408" font-size="11" fill="#065f46">• Paired t-test: equivalent optimality (p &gt; 0.05)</text>
+  <text x="862" y="428" font-size="11" fill="#065f46">• MOTS achieves lower mean travel time (409m)</text>
+  <text x="862" y="448" font-size="11" fill="#065f46">• NSGA-II offers higher Pareto diversity &amp; lower cost</text>
+  <text x="862" y="468" font-size="11" font-weight="600" fill="#047857">• Published in JIEM 2025, 18(3): 577–593 (Q2)</text>
+</svg>
