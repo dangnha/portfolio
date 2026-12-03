@@ -1,45 +1,16 @@
 [
   {
-    "slug": "world-action-models-vla",
-    "title": "From Discrete VLAs to World Action Models: Why LLMs Struggle to Fold a Towel",
-    "date": "2026-12-01",
-    "category": "Robotics & VLA",
-    "readTime": "7 min read",
-    "summary": "Dissecting the physical dynamics bottleneck of autoregressive token VLAs on deformable manipulation—and how joint video-action diffusion models turn predictive world modeling directly into robot control.",
-    "tags": [
-      "Robotics",
-      "World Action Models",
-      "VLA",
-      "Embodied AI",
-      "Reinforcement Learning"
-    ]
-  },
-  {
-    "slug": "phd-journey-from-perception-to-action",
-    "title": "Connecting the Dots: From Representation Learning to Embodied Intelligence",
-    "date": "2026-11-24",
-    "category": "PhD Journey",
-    "readTime": "5 min read",
-    "summary": "Reflecting on how seemingly distinct projects—self-supervised time-series augmentation, multi-objective optimization, and spatially grounded VLMs—converge toward generalist robotics.",
-    "tags": [
-      "PhD Journey",
-      "Research Philosophy",
-      "Embodied AI",
-      "Representation Learning"
-    ]
-  },
-  {
-    "slug": "spatially-grounded-vlms-notes",
-    "title": "Why Prompt Wording Alone Cannot Localize Vision-Language Cross-Attention",
-    "date": "2026-11-15",
+    "slug": "from-research-idea-to-first-ai-paper",
+    "title": "From a Research Idea to Your First AI Paper",
+    "date": "2026-12-03",
     "category": "Research Notes",
-    "readTime": "6 min read",
-    "summary": "Technical notes on region-level alignment in CLIP ViTs, orthogonality collapse in query separation losses, and lightweight spatial supervision.",
+    "readTime": "21 min read",
+    "summary": "An illustrated workflow for new AI researchers, from finding a defensible literature gap to running trustworthy experiments and writing a paper whose evidence supports its claim.",
     "tags": [
-      "Vision-Language Models",
-      "CLIP",
-      "Spatial Grounding",
-      "Representation Learning"
+      "Research Methodology",
+      "Machine Learning",
+      "Experiment Design",
+      "Academic Writing"
     ]
   }
 ]
