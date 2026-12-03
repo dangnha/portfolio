@@ -14,13 +14,11 @@ window.PAPERS = [
     status: 'Under Review',
     statusClass: 'under-review',
     summary: 'Detector-free single-pass CLIP Action Unit grounding (+3.15M params) using double-margin relational query separation and confidence-weighted anatomical pseudo-targets.',
-    hasWebpage: true,
-    page: 'papers/sage-au.html',
+    hasWebpage: false,
+    page: null,
     video: 'statics/media/sage_au_teaser.mp4',
     poster: 'statics/media/sage_au_teaser_poster.png',
-    links: [
-      { label: 'Project Page', url: 'papers/sage-au.html', primary: true, internal: true }
-    ],
+    links: [],
     bibtexNote: '% Manuscript under peer review at Expert Systems with Applications (ESWA, Q1).\n% Official DOI and citation will be updated upon publication.\n@unpublished{ta2026sageau,\n  title  = {SAGE-AU: Spatially Anchored Grounding for Action Units in Facial Expression Recognition},\n  author = {Ta, Duong Huu Anh and Nguyen, Dang Nha and Ngo, Ba Hung and Choi, Tae Jong},\n  note   = {Under review at Expert Systems with Applications (ESWA)},\n  year   = {2026}\n}'
   },
   {

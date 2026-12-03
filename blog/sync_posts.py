@@ -19,7 +19,7 @@ SITE = "https://dangnha.github.io/portfolio/"
 AUTHOR = "Dang Nha Nguyen"
 POST_LIST_START = "<!-- generated:post-list -->"
 POST_LIST_END = "<!-- /generated:post-list -->"
-STATIC_PATHS = ("", "papers/sage-au.html", "papers/ima.html", "papers/optimization.html", "blog/")
+STATIC_PATHS = ("", "papers/ima.html", "papers/optimization.html", "blog/")
 
 
 def parse_frontmatter(raw_text):
