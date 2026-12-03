@@ -71,7 +71,6 @@
     const feedback = document.getElementById('brief-copy-feedback');
     const fields = document.getElementById('project-brief-fields');
     copy.hidden = false;
-    copy.hidden = false;
     copy.addEventListener('click', async () => {
       const lines = Array.from(fields.children, (item, index) => (index + 1) + '. ' + item.textContent.trim());
       try {
@@ -79,6 +78,20 @@
         feedback.textContent = 'Project brief copied.';
       } catch {
         feedback.textContent = 'Copy failed. You can select and copy the worksheet text.';
+      }
+    });
+  }
+  const templateCopy = document.querySelector('.research-workflow [data-copy]');
+  if (templateCopy && navigator.clipboard) {
+    const template = document.getElementById(templateCopy.dataset.copy);
+    const feedback = templateCopy.nextElementSibling;
+    templateCopy.hidden = false;
+    templateCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(template.textContent);
+        feedback.textContent = 'Project brief copied.';
+      } catch {
+        feedback.textContent = 'Select the template text to copy it.';
       }
     });
   }
