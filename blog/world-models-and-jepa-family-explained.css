@@ -544,6 +544,102 @@ pre.worksheet {
   color: #243040;
 }
 
+/* Real Paper Figure Frame (crisp white canvas + responsive image + credit) */
+.academic-article figure.paper-fig {
+  margin: 1.6rem 0 1.85rem;
+}
+
+.paper-canvas {
+  background: #FFFFFF;
+  border: 1px solid #DCD8D0;
+  border-radius: 6px;
+  padding: 16px 18px;
+  text-align: center;
+}
+
+.paper-canvas img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  max-height: 540px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.paper-canvas.tall-img img {
+  max-height: 640px;
+}
+
+.paper-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.paper-pair--equal {
+  grid-template-columns: 1fr 1fr;
+}
+
+.paper-pair--wide-left {
+  grid-template-columns: 1.55fr 1fr;
+}
+
+.paper-pair .paper-sub {
+  text-align: center;
+}
+
+.paper-pair .paper-sub img {
+  max-height: 430px;
+}
+
+.paper-pair .sub-cap,
+.paper-stack .sub-cap {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: #525862;
+  font-style: italic;
+}
+
+.paper-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.paper-stack .paper-sub + .paper-sub {
+  padding-top: 16px;
+  border-top: 1px dashed #E2DFD8;
+}
+
+.fig-credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+/* Numbered step-by-step walkthrough right under a paper figure */
+.academic-article ol.fig-walk {
+  margin: 0.35rem 0 1.35rem;
+  padding: 12px 16px 12px 34px;
+  background: #FBFBFB;
+  border: 1px solid #E5E2DC;
+  border-left: 3px solid #C46A00;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.academic-article ol.fig-walk li {
+  margin-bottom: 0.45rem;
+}
+
+.academic-article ol.fig-walk li:last-child {
+  margin-bottom: 0;
+}
+
 /* Small tables should not force horizontal scroll */
 .cvpr-table.compact td,
 .cvpr-table.compact th { padding: 9px 12px; }
@@ -552,4 +648,8 @@ pre.worksheet {
   .stage-card { grid-template-columns: 1fr; gap: 0.1rem; }
   .stage-card dd { margin-bottom: 0.55rem; }
   .cvpr-table.compact { min-width: 0; font-size: 0.92rem; }
+  .paper-canvas { padding: 10px; }
+  .paper-pair,
+  .paper-pair--equal,
+  .paper-pair--wide-left { grid-template-columns: 1fr; }
 }

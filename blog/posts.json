@@ -34,15 +34,9 @@
     "title": "Latent World Models and the JEPA Family: A Complete Illustrated Guide",
     "date": "2026-12-05",
     "category": "Robotics & VLA",
-    "readTime": "32 min read",
-    "summary": "An 8-part illustrated guide following the full lineage from self-supervised representations (SimCLR, BYOL, VICReg, DINOv2, MAE) through DreamerV3 and TD-MPC2 to I-JEPA, V-JEPA 2, LeJEPA, LeWorldModel, latent planning, World-Action Models, and autonomous driving.",
-    "tags": [
-      "World Models",
-      "JEPA",
-      "Representation Learning",
-      "Planning",
-      "World-Action Models"
-    ]
+    "readTime": "45 min read",
+    "summary": "Big picture first, then real paper architectures, module-by-module walkthroughs, and step-by-step math for every layer—from SSL and collapse to JEPA, latent planning, and World-Action Models.",
+    "tags": []
   },
   {
     "slug": "from-research-idea-to-first-ai-paper",
