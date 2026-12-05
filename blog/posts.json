@@ -1,5 +1,35 @@
 [
   {
+    "slug": "robotics-and-world-action-models-reading-list",
+    "title": "Paper Reading List: From Robotics to World-Action Models",
+    "date": "2026-12-05",
+    "category": "Robotics & VLA",
+    "readTime": "12 min read",
+    "summary": "A paper-only reading list of 41 papers in dependency order—starting from core robot policies and self-supervised vision, narrowing straight into latent world models, JEPA planning, and World-Action Models.",
+    "tags": [
+      "Reading List",
+      "World-Action Models",
+      "JEPA",
+      "VLA",
+      "Robotics"
+    ]
+  },
+  {
+    "slug": "robotics-research-directions-2022-2026",
+    "title": "Where Robotics Research Is Actually Going (2022–2026)",
+    "date": "2026-12-05",
+    "category": "Robotics & VLA",
+    "readTime": "16 min read",
+    "summary": "A data-backed survey of 15,031 titles from CoRL, RSS, ICRA, and IROS, 46 award papers, and 17 leading labs: which directions are really rising, how the modern stack connects, and where the open gaps sit.",
+    "tags": [
+      "Robotics",
+      "Survey",
+      "VLA",
+      "World Models",
+      "Conferences"
+    ]
+  },
+  {
     "slug": "from-research-idea-to-first-ai-paper",
     "title": "How a Research Idea Becomes a Paper",
     "date": "2026-12-04",
