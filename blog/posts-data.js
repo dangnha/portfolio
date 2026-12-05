@@ -2,16 +2,31 @@
 window.BLOG_POSTS = [
   {
     "slug": "from-research-idea-to-first-ai-paper",
-    "title": "From a Research Idea to Your First AI Paper",
-    "date": "2026-12-03",
+    "title": "How a Research Idea Becomes a Paper",
+    "date": "2026-12-04",
     "category": "Research Notes",
-    "readTime": "28 min read",
-    "summary": "Follow a seven-stage AI research workflow through one worked example, from mapping the literature and testing a gap to validating a claim and writing a paper.",
+    "readTime": "14 min read",
+    "summary": "A practical guide for ML and CV researchers: find a real gap, write a hypothesis that can fail, rule out the boring explanations, and write the paper from the results outward.",
     "tags": [
       "Research Methodology",
       "Machine Learning",
       "Experiment Design",
       "Academic Writing"
+    ]
+  },
+  {
+    "slug": "robotics-research-roadmap-2026",
+    "title": "Robotics and Embodied AI Research Roadmap",
+    "date": "2026-12-03",
+    "category": "Robotics & VLA",
+    "readTime": "15 min read",
+    "summary": "A 12-month path for ML and computer vision researchers moving into robotics: kinematics, control, manipulation, robot learning, VLA models, and a first research project.",
+    "tags": [
+      "Robotics",
+      "Embodied AI",
+      "VLA",
+      "Control",
+      "Robot Learning"
     ]
   }
 ];

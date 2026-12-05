@@ -1018,7 +1018,7 @@ img, video {
 
 .blog-preview-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.35rem;
 }
 
@@ -2981,9 +2981,13 @@ img, video {
 .blog-post .toc-box a[aria-current="location"] { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
 .blog-post .toc-box[data-enhanced] .toc > ul > li:not(.is-current) > ul { display: none; }
 
-.blog-archive { display: grid; gap: 1rem; }
+.blog-archive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.35rem;
+}
 .blog-controls[hidden], .blog-archive > [hidden] { display: none; }
-.blog-archive .blog-card { padding: 1.1rem 1.3rem; }
+.blog-archive .blog-card { padding: 1.5rem; }
 .blog-archive .blog-card--featured {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);

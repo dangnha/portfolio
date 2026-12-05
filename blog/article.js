@@ -81,17 +81,18 @@
       }
     });
   }
-  const templateCopy = document.querySelector('.research-workflow [data-copy]');
-  if (templateCopy && navigator.clipboard) {
+  for (const templateCopy of document.querySelectorAll('.blog-post [data-copy]')) {
+    if (!navigator.clipboard) break;
     const template = document.getElementById(templateCopy.dataset.copy);
     const feedback = templateCopy.nextElementSibling;
+    if (!template) continue;
     templateCopy.hidden = false;
     templateCopy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(template.textContent);
-        feedback.textContent = 'Project brief copied.';
+        if (feedback) feedback.textContent = 'Template copied to clipboard.';
       } catch {
-        feedback.textContent = 'Select the template text to copy it.';
+        if (feedback) feedback.textContent = 'Select the template text to copy it.';
       }
     });
   }

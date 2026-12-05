@@ -146,7 +146,7 @@ def render_article(post, template):
     body, toc = render(post["body"])
     slug = post["slug"]
     stylesheet = (
-        f'<link rel="stylesheet" href="{quote(slug)}.css">'
+        "<style>\n" + (BLOG / f"{slug}.css").read_text(encoding="utf-8") + "\n  </style>"
         if (BLOG / f"{slug}.css").is_file()
         else ""
     )
@@ -171,7 +171,7 @@ def render_article(post, template):
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: fields[match[1]], template)
 
 
-def render_card(post, prefix, featured=False):
+def render_card(post, prefix):
     url = prefix + post_filename(post)
     title = escape(post["title"])
     search = escape(" ".join([post["title"], post["summary"], post["category"], *post["tags"]]))
@@ -179,14 +179,7 @@ def render_card(post, prefix, featured=False):
     date = escape(post["date"])
     summary = escape(post["summary"])
     read_time = escape(post["readTime"])
-    card_class = "blog-card blog-card--featured" if featured else "blog-card"
-    roadmap = (
-        '<div class="blog-feature-roadmap" aria-label="Article roadmap">'
-        '<b>Find</b><span>A gap the literature leaves open</span>'
-        '<b>Test</b><span>An explanation under a fair comparison</span>'
-        '<b>Write</b><span>The claim your evidence supports</span></div>'
-    ) if featured else ""
-    return f'''<article class="{card_class}" data-category="{category}" data-search="{search}">
+    return f'''<article class="blog-card" data-category="{category}" data-search="{search}">
   <div>
     <div class="blog-card__meta">
       <span class="blog-cat">{category}</span>
@@ -199,7 +192,7 @@ def render_card(post, prefix, featured=False):
     <span class="blog-readtime">{read_time}</span>
     <a class="blog-readmore" href="{url}" aria-label="Read: {title}">Read Article &rarr;</a>
   </div>
-{roadmap}</article>'''
+</article>'''
 
 
 def update_post_list(path, posts, prefix):
@@ -209,7 +202,7 @@ def update_post_list(path, posts, prefix):
     if not marker or not end:
         raise ValueError(f"Missing post list markers in {path}")
     indent = before.rsplit("\n", 1)[-1] + "  "
-    cards = "\n".join(render_card(post, prefix, not prefix and post["featured"]) for post in posts)
+    cards = "\n".join(render_card(post, prefix) for post in posts)
     listing = "\n".join(indent + line for line in cards.splitlines())
     output = before + marker + "\n" + listing + "\n" + indent[:-2] + end + after
     if not prefix:
