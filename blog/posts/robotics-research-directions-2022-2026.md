@@ -4,10 +4,12 @@ date: "2026-12-05"
 category: "Robotics & VLA"
 summary: "A data-backed survey of 15,031 titles from CoRL, RSS, ICRA, and IROS, 46 award papers, and 17 leading labs: which directions are really rising, how the modern stack connects, and where the open gaps sit."
 deck: "What 15,031 conference titles, 46 award entries, and 17 labs show when you check the hype against the proceedings."
-seoDescription: "Data-driven survey of robotics research directions from CoRL, RSS, ICRA, and IROS (2022-2026), covering VLAs, diffusion policies, world models, humanoids, top labs, and open problems."
+seoDescription: "A survey of 15,031 titles from CoRL, RSS, ICRA, and IROS. Compare robotics research trends in vision-language-action models, world models, and humanoids."
 tags: ["Robotics", "Survey", "VLA", "World Models", "Conferences"]
 readTime: "16 min read"
 format: "html"
+seoTitle: "Robotics Research Trends 2022–2026: A Conference Survey"
+image: "blog/images/robotics-research-directions-2022-2026.jpg"
 ---
 
 <div class="academic-article" id="top">

@@ -4,10 +4,13 @@ date: "2026-12-03"
 category: "Robotics & VLA"
 summary: "A 12-month path for ML and computer vision researchers moving into robotics: kinematics, control, manipulation, robot learning, VLA models, and a first research project."
 deck: "Six stages. Each has one idea to understand, one thing to build, and a few chapters to read."
-seoDescription: "A 12-month roadmap for ML and CV researchers moving into robotics, manipulation, robot learning, vision-language-action models, and Embodied AI research."
+seoDescription: "A 12-month robotics research roadmap for ML and computer vision researchers. Learn kinematics, control, manipulation, robot learning, and VLA models."
 tags: ["Robotics", "Embodied AI", "VLA", "Control", "Robot Learning"]
 readTime: "15 min read"
 format: "html"
+seoTitle: "Robotics Research Roadmap 2026: From Kinematics to Embodied AI"
+image: "blog/images/robotics-research-roadmap-2026.jpg"
+updated: "2026-12-05"
 ---
 
 <div class="academic-article" id="top">
@@ -579,6 +582,7 @@ $$M(q)\,\ddot{q} + C(q,\dot{q})\,\dot{q} + \tau_g(q) = B(q)\,u$$
 </figure>
 
 <p>For the research process itself, from finding a gap to writing the paper, see the companion post, <a href="from-research-idea-to-first-ai-paper.html">How a Research Idea Becomes a Paper</a>.</p>
+<p>For your next step, use the <a href="robotics-research-directions-2022-2026.html">survey of robotics conference trends</a> to compare research directions. If you want to specialize in learned dynamics or action generation, follow the <a href="robotics-and-world-action-models-reading-list.html">robotics and World-Action Models reading list</a>.</p>
 </section>
 
 <section id="ready">

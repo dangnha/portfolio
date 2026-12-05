@@ -4,10 +4,13 @@ date: "2026-12-04"
 category: "Research Notes"
 summary: "A practical guide for ML and CV researchers: find a real gap, write a hypothesis that can fail, rule out the boring explanations, and write the paper from the results outward."
 deck: "One running example, from a vague topic to a result you can defend."
-seoDescription: "A practical research method guide for machine learning and computer vision: problem matrices, falsifiable hypotheses, matched controls, and writing from results."
+seoDescription: "Find a literature gap, write a falsifiable hypothesis, run matched experiments, and turn your results into your first AI or machine learning paper."
 tags: ["Research Methodology", "Machine Learning", "Experiment Design", "Academic Writing"]
 readTime: "14 min read"
 format: "html"
+seoTitle: "AI Research Methodology: How a Research Idea Becomes a Paper"
+image: "blog/images/from-research-idea-to-first-ai-paper.jpg"
+updated: "2026-12-05"
 ---
 
 <div class="academic-article" id="top">

@@ -4,10 +4,12 @@ date: "2026-12-05"
 category: "Robotics & VLA"
 summary: "A paper-only reading list of 41 papers in dependency order—starting from core robot policies and self-supervised vision, narrowing straight into latent world models, JEPA planning, and World-Action Models."
 deck: "41 papers in reading order: start from robot policies and visual features, converge on latent world models and World-Action Models."
-seoDescription: "A curated paper reading list for starting in robotics and specializing in latent world models, JEPA planning, latent actions, and World-Action Models (WAMs)."
+seoDescription: "Read 41 robotics papers in dependency order, from robot policies and vision-language-action models to JEPA, latent planning, and world-action models."
 tags: ["Reading List", "World-Action Models", "JEPA", "VLA", "Robotics"]
 readTime: "12 min read"
 format: "html"
+seoTitle: "World-Action Models Reading List: 41 Robotics Papers"
+image: "blog/images/robotics-and-world-action-models-reading-list.jpg"
 ---
 
 <div class="academic-article" id="top">
