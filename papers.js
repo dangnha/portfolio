@@ -14,11 +14,13 @@ window.PAPERS = [
     status: 'Under Review',
     statusClass: 'under-review',
     summary: 'Detector-free single-pass CLIP Action Unit grounding (+3.15M params) using double-margin relational query separation and confidence-weighted anatomical pseudo-targets.',
-    hasWebpage: false,
-    page: null,
+    hasWebpage: true,
+    page: 'papers/sage-au.html',
     video: 'statics/media/sage_au_teaser.mp4',
     poster: 'statics/media/sage_au_teaser_poster.png',
-    links: [],
+    links: [
+      { label: 'Project Page', url: 'papers/sage-au.html', primary: true, internal: true }
+    ],
     bibtexNote: '% Manuscript under peer review at Expert Systems with Applications (ESWA, Q1).\n% Official DOI and citation will be updated upon publication.\n@unpublished{ta2026sageau,\n  title  = {SAGE-AU: Spatially Anchored Grounding for Action Units in Facial Expression Recognition},\n  author = {Ta, Duong Huu Anh and Nguyen, Dang Nha and Ngo, Ba Hung and Choi, Tae Jong},\n  note   = {Under review at Expert Systems with Applications (ESWA)},\n  year   = {2026}\n}'
   },
   {
@@ -26,7 +28,7 @@ window.PAPERS = [
     category: ['vision', 'other'],
     title: 'MARVIS: Multi-Cue and Agent-Assisted Retrieval for Video Information Search',
     authors: 'Duc-Thinh Le*, Ninh Tran Khanh*, Minh Nguyen Nhat*, Dat Tran Xuan*, Hoang-Gia Nguyen*, &amp; <strong>Dang-Nha Nguyen</strong> (Mentor)',
-    venue: 'International Symposium on Information and Communication Technology (SOICT 2027)',
+    venue: 'International Symposium on Information and Communication Technology (SOICT 2026)',
     status: 'Accepted',
     statusClass: 'accepted',
     summary: 'Interactive video retrieval system combining Multi-Cue temporal window aggregation over SigLIP2 keyframes with asynchronous weighted RRF agent search.',
@@ -35,7 +37,7 @@ window.PAPERS = [
     video: 'statics/media/marvis_teaser.mp4',
     poster: 'statics/media/marvis_teaser_poster.png',
     links: [],
-    bibtexNote: '% Accepted at SOICT 2027 (Proceedings to appear).\n@inproceedings{le2027marvis,\n  title     = {MARVIS: Multi-Cue and Agent-Assisted Retrieval for Video Information Search},\n  author    = {Le, Duc-Thinh and Tran Khanh, Ninh and Nguyen Nhat, Minh and Tran Xuan, Dat and Nguyen, Hoang-Gia and Nguyen, Dang-Nha},\n  booktitle = {Proceedings of SOICT 2027},\n  note      = {Accepted, to appear},\n  year      = {2027}\n}'
+    bibtexNote: '% Accepted at SOICT 2026 (Proceedings to appear).\n@inproceedings{le2026marvis,\n  title     = {MARVIS: Multi-Cue and Agent-Assisted Retrieval for Video Information Search},\n  author    = {Le, Duc-Thinh and Tran Khanh, Ninh and Nguyen Nhat, Minh and Tran Xuan, Dat and Nguyen, Hoang-Gia and Nguyen, Dang-Nha},\n  booktitle = {Proceedings of SOICT 2026},\n  note      = {Accepted, to appear},\n  year      = {2026}\n}'
   },
   {
     slug: 'ima',

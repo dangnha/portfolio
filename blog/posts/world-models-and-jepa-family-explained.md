@@ -2,6 +2,7 @@
 title: "Latent World Models and the JEPA Family: A Complete Illustrated Guide"
 date: 2026-12-05
 category: "Robotics & VLA"
+seoDescription: "An illustrated guide to latent world models and JEPA, from self-supervised learning and DreamerV3 to I-JEPA, V-JEPA 2, latent planning, and robotics."
 readTime: "45 min read"
 slug: "world-models-and-jepa-family-explained"
 format: "html"
